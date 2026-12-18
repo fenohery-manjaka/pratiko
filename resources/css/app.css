@@ -141,3 +141,46 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* Contenu de l'éditeur d'articles (Tiptap) dans le CMS. */
+@layer components {
+    .prose-admin > * + * {
+        @apply mt-3;
+    }
+
+    .prose-admin h2 {
+        @apply mt-6 text-xl font-semibold;
+    }
+
+    .prose-admin h3 {
+        @apply mt-5 text-lg font-semibold;
+    }
+
+    .prose-admin h4 {
+        @apply mt-4 font-semibold;
+    }
+
+    .prose-admin a {
+        @apply text-blue-700 underline dark:text-blue-400;
+    }
+
+    .prose-admin ul {
+        @apply list-disc pl-6;
+    }
+
+    .prose-admin ol {
+        @apply list-decimal pl-6;
+    }
+
+    .prose-admin blockquote {
+        @apply border-l-4 pl-3 text-muted-foreground;
+    }
+
+    .prose-admin img {
+        @apply h-auto max-w-full rounded-md;
+    }
+
+    .prose-admin img.ProseMirror-selectednode {
+        @apply ring-2 ring-primary;
+    }
+}

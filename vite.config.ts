@@ -9,7 +9,12 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 export default defineConfig({
     plugins: lazyPlugins(() => [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.ts'],
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.ts',
+                'resources/css/site.css',
+                'resources/js/tools/escalier/main.ts',
+            ],
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {
@@ -68,6 +73,15 @@ export default defineConfig({
         htmlWhitespaceSensitivity: 'css',
         ignorePatterns: [
             '.github/**',
+            // Documentation, skills et réglages d'agents : rédigés à la main, hors du format du code.
+            '.agents/**',
+            '.ai/**',
+            '.claude/**',
+            'documentation/**',
+            'docs/**',
+            '*.md',
+            '.mcp.json',
+            'boost.json',
             'composer.json',
             'resources/js/components/ui/*',
             'resources/views/mail/*',

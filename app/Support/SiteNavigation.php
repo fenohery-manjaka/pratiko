@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Support\Facades\Route;
+
+/**
+ * Liens de l'en-tête du site public.
+ */
+final class SiteNavigation
+{
+    /**
+     * @return list<array{label: string, url: string, active: bool}>
+     */
+    public static function main(): array
+    {
+        $items = [
+            ['label' => 'Outils', 'route' => 'tools.index', 'pattern' => 'tools.*'],
+            ['label' => 'Blog', 'route' => 'blog.index', 'pattern' => 'blog.*'],
+            ['label' => 'À propos', 'route' => 'pages.about', 'pattern' => 'pages.about'],
+        ];
+
+        $links = [];
+
+        foreach ($items as $item) {
+            if (! Route::has($item['route'])) {
+                continue;
+            }
+
+            $links[] = [
+                'label' => $item['label'],
+                'url' => route($item['route']),
+                'active' => request()->routeIs($item['pattern']),
+            ];
+        }
+
+        return $links;
+    }
+}

@@ -8,15 +8,21 @@
         "dev": "vp dev",
         "check": "vp check",
         "check:fix": "vp check --fix",
-        "types:check": "vue-tsc --noEmit"
+        "types:check": "vue-tsc --noEmit",
+        "test": "vp test run"
     },
     "dependencies": {
         "@inertiajs/vite": "^3.0.0",
         "@inertiajs/vue3": "^3.0.0",
         "@lucide/vue": "^1.17.0",
+        "@tiptap/extension-image": "^3.35.2",
+        "@tiptap/extension-link": "^3.35.2",
+        "@tiptap/starter-kit": "^3.35.2",
+        "@tiptap/vue-3": "^3.35.2",
         "@vueuse/core": "^12.8.2",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
+        "jspdf": "^4.2.1",
         "laravel-vite-plugin": "^3.0.0",
         "reka-ui": "^2.9.8",
         "tailwind-merge": "^3.2.0",
