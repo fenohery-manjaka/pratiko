@@ -6,23 +6,31 @@ import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
+// Sous Vitest, les plugins Laravel (serveur de dev refusé quand CI=true) et
+// Wayfinder (appel à artisan) ne servent à rien : les tests de calcul sont du TypeScript pur.
+const runsInVitest = process.env.VITEST !== undefined;
+
 export default defineConfig({
     plugins: lazyPlugins(() => [
-        laravel({
-            input: [
-                'resources/css/app.css',
-                'resources/js/app.ts',
-                'resources/css/site.css',
-                'resources/js/tools/escalier/main.ts',
-            ],
-            refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-            ],
-        }),
-        inertia(),
+        ...(runsInVitest
+            ? []
+            : [
+                  laravel({
+                      input: [
+                          'resources/css/app.css',
+                          'resources/js/app.ts',
+                          'resources/css/site.css',
+                          'resources/js/tools/escalier/main.ts',
+                      ],
+                      refresh: true,
+                      fonts: [
+                          bunny('Instrument Sans', {
+                              weights: [400, 500, 600],
+                          }),
+                      ],
+                  }),
+                  inertia(),
+              ]),
         tailwindcss(),
         vue({
             template: {
@@ -32,9 +40,13 @@ export default defineConfig({
                 },
             },
         }),
-        wayfinder({
-            formVariants: true,
-        }),
+        ...(runsInVitest
+            ? []
+            : [
+                  wayfinder({
+                      formVariants: true,
+                  }),
+              ]),
     ]),
     server: {
         watch: {
