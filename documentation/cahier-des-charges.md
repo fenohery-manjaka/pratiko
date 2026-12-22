@@ -2,17 +2,21 @@
 
 Dec 14, 2026 · @Fenoherym
 
+**Corrigé le 22 décembre 2026 :** pratiko couvre plusieurs domaines. Le chantier n'est pas le thème du site ; le calcul d'escalier est un outil parmi d'autres.
+
 ## Résumé et principes
 
-pratiko est une plateforme de contenus sur un seul thème : un blog, des outils gratuits, puis des mini-formations et une liste d’e-mails, tous gérés par le même CMS. Il vit d'abord de Google AdSense, puis d'une offre payante. La V1 se limite au nécessaire pour publier : un outil, une quinzaine d'articles, les pages légales et un CMS simple.
+**pratiko, c'est l'endroit où on règle un problème concret en quelques minutes : un outil gratuit pour le faire, un guide pour le comprendre, une formation pour aller plus loin.**
 
-- **Un seul thème :** tout le site parle du même sujet, pour que Google le voie comme une référence.
+C'est une plateforme de contenus sur plusieurs domaines : un blog, des outils gratuits, puis des mini-formations et une liste d’e-mails, tous gérés par le même CMS. Il vit d'abord de Google AdSense, puis d'une offre payante. La V1 se limite au nécessaire pour publier : trois outils, une quinzaine d'articles, les pages légales et un CMS simple.
+
+- **Plusieurs domaines, ouverts un par un :** la marque et le design ne représentent aucun métier. Chaque domaine est bien rempli avant d'ouvrir le suivant, pour que Google le prenne au sérieux.
 - **L'outil attire, l'article explique, la formation se vend :** chaque article renvoie vers au moins un outil.
 - **Contenu rédigé par Claude, relu et enrichi par toi :** exemples faits avec tes outils, captures, remarques personnelles.
 - **Construire petit, mesurer, puis ajouter :** rien n'entre en V1 s'il ne sert pas à publier ou à mesurer.
 - **Budget de départ sous 100 $** pour la première année, nom de domaine et hébergement compris.
 
-Thème retenu par défaut : le chantier, avec le calcul d'escalier comme premier outil (section Thème et premier outil). Cette section se remplace sans toucher au reste si tu choisis les créateurs qui vendent.
+Domaine de lancement : argent et travail (section Domaines et premiers outils). Le calcul d'escalier, déjà construit, est rangé dans le domaine Maison.
 
 ## Modules de la plateforme
 
@@ -20,9 +24,9 @@ pratiko est une plateforme de contenus, pas un simple site d’outils. Une même
 
 | Module | Rôle | En V1 | Plus tard |
 | --- | --- | --- | --- |
-| Blog | Articles qui répondent aux questions du thème et renvoient vers les outils | Articles, catégories, auteur, articles liés | Guides piliers, séries, mise à jour datée, commentaires |
-| Outils | Calculateurs gratuits qui attirent les visiteurs depuis Google | 1 outil (calcul d’escalier) dans sa page Blade | 1 outil par mois, versions avancées payantes |
-| Thèmes et catégories | Pages qui regroupent articles et outils d’un même sujet | Catégories du blog avec texte d’introduction | Pages thème qui mêlent outils, articles et formations |
+| Blog | Articles qui répondent aux questions de chaque domaine et renvoient vers les outils | Articles, catégories, auteur, articles liés | Guides piliers, séries, mise à jour datée, commentaires |
+| Outils | Outils gratuits (calculer, créer, convertir) qui attirent les visiteurs depuis Google | 3 outils : prix de vente et marge, tarif de freelance, calcul d’escalier | 1 outil par mois, versions avancées payantes |
+| Domaines et catégories | Pages qui regroupent articles et outils d’un même sujet | Catégories du blog avec texte d’introduction | Pages domaine qui mêlent outils, articles et formations |
 | Médias | Images, schémas, captures, PDF | Médiathèque avec texte alternatif et WebP | Vidéos (YouTube MJ Stack), fichiers téléchargeables |
 | SEO | Balises, sitemap, données structurées, redirections | Complet dès la V1 | Suivi des positions, audit automatique des pages |
 | Comptes et rôles | Accès au CMS | Administrateur (rôle rédacteur prévu) | Rédacteurs invités, comptes visiteurs |
@@ -39,23 +43,24 @@ La V1 vise un site accepté par AdSense et des premières visites venues de Goog
 
 | Étape | Objectif | Indicateur | Repère |
 | --- | --- | --- | --- |
-| Mise en ligne V1 | Site publié et indexé | Pages indexées (Search Console) | Outil + 15 articles indexés |
+| Mise en ligne V1 | Site publié et indexé | Pages indexées (Search Console) | 3 outils + 15 articles indexés |
 | Mois 1 à 3 | Régularité de publication | Articles publiés par semaine | 2 par semaine |
 | Mois 1 à 3 | Validation AdSense | Statut du compte AdSense | Compte approuvé |
 | Mois 3 à 6 | Premières visites | Clics depuis Google par mois | 1 000 clics par mois |
-| Mois 3 à 6 | L'outil est utilisé | Calculs lancés par mois | 300 calculs par mois |
+| Mois 3 à 6 | Les outils sont utilisés | Utilisations par mois | 300 utilisations par mois |
 | Mois 6 à 12 | Premiers revenus | Revenus AdSense par mois | Couvrir l'hébergement |
 | Mois 6 à 12 | Intérêt pour le payant | Inscriptions à la liste d'attente | 100 inscrits |
 
-Le revenu par visite AdSense varie beaucoup selon le pays des visiteurs et le thème. Il se mesure, il ne se prévoit pas.
+Le revenu par visite AdSense varie beaucoup selon le pays des visiteurs et le domaine. Il se mesure, il ne se prévoit pas.
 
 ## Public visé
 
 Le site s'adresse à des francophones qui cherchent une réponse pratique sur Google et veulent un résultat tout de suite.
 
-- **Visiteur principal :** un particulier ou un artisan qui a une question précise (une mesure, un prix, une quantité) et tape sa question dans Google.
-- **Ce qu'il attend :** un calcul juste en moins d'une minute, sur téléphone, sans inscription.
-- **Ce qui le fait revenir :** des articles clairs autour du même sujet et d'autres outils du même thème.
+- **Visiteur principal :** une personne qui a un problème concret à régler (un prix à fixer, un tarif à annoncer, un document à faire) et tape sa question dans Google.
+- **Premier public :** les indépendants, freelances et petits vendeurs, avec le domaine Argent et travail.
+- **Ce qu'il attend :** un résultat juste en moins d'une minute, sur téléphone, sans inscription.
+- **Ce qui le fait revenir :** des articles clairs sur le même sujet, puis d'autres outils pour ses autres problèmes.
 - **Langue V1 :** français uniquement. La France, la Belgique, la Suisse et le Canada rapportent plus en publicité que d'autres marchés francophones.
 - **Appareils :** mobile d'abord. Chaque page et chaque outil doivent marcher sur un écran de 360 px de large.
 
@@ -89,7 +94,7 @@ La V1 compte une douzaine de types de pages publiques, toutes en Blade, plus l'a
 
 | Page | URL | Contenu | Version |
 | --- | --- | --- | --- |
-| Accueil | `/` | Promesse du site, outils en avant, derniers articles, inscription e-mail | V1 |
+| Accueil | `/` | pratiko lui-même : la promesse, les domaines, outils et guides à égalité, derniers articles, inscription e-mail. Aucun outil ni métier en vedette | V1 |
 | Liste des outils | `/outils` | Tous les outils avec une phrase chacun | V1 |
 | Page d'un outil | `/outils/{slug}` | Titre, explication, outil Vue, mode d'emploi, FAQ, articles liés | V1 |
 | Blog | `/blog` | Articles récents, paginés par 12 | V1 |
@@ -101,7 +106,7 @@ La V1 compte une douzaine de types de pages publiques, toutes en Blade, plus l'a
 | Inscription confirmée | `/inscription/merci` | Confirmation après le double opt-in | V1 |
 | Mentions légales et confidentialité | `/mentions-legales`, `/confidentialite` | Éditeur, hébergeur, cookies, publicité, droits RGPD | V1 |
 | Page 404 | toute URL inconnue | Recherche simple et liens vers les outils | V1 |
-| Page thème | `/theme/{slug}` | Outils, articles et formations d'un même sujet | V2 |
+| Page domaine | `/theme/{slug}` | Outils, articles et formations d'un même sujet | V2 |
 | Recherche | `/recherche` | Recherche dans les articles et outils | V2 |
 | Formations | `/formations`, `/formations/{slug}`, `/formations/{slug}/{lecon}` | Catalogue, page de formation, leçons | V3 |
 | Espace membre | `/compte` | Progression, achats, calculs sauvegardés | V3 |
@@ -110,17 +115,17 @@ La V1 compte une douzaine de types de pages publiques, toutes en Blade, plus l'a
 
 ## Blog et contenus
 
-Le blog est le cœur du trafic : chaque article répond à une vraie question du thème et mène vers un outil, puis plus tard vers une formation.
+Le blog est le cœur du trafic : chaque article répond à une vraie question d'un domaine et mène vers un outil, puis plus tard vers une formation.
 
 **Types de contenus**
 
 | Type | Exemple | Longueur | Version |
 | --- | --- | --- | --- |
-| Article réponse | « Quelle hauteur de marche pour un escalier ? » | 800 à 1 500 mots | V1 |
-| Tutoriel pas à pas | « Calculer un escalier droit en 5 étapes » | 1 200 à 2 000 mots | V1 |
-| Page d’outil | Texte autour du calculateur | 800 à 1 200 mots | V1 |
-| Guide pilier | « Tout savoir sur les escaliers », qui relie 10 à 20 articles | 3 000 mots et plus | V2 |
-| Comparatif ou liste | « Bois, béton ou métal : quel escalier choisir » | 1 500 mots | V2 |
+| Article réponse | « Comment calculer son prix de vente ? » | 800 à 1 500 mots | V1 |
+| Tutoriel pas à pas | « Fixer son tarif de freelance en 5 étapes » | 1 200 à 2 000 mots | V1 |
+| Page d’outil | Texte autour de l’outil | 800 à 1 200 mots | V1 |
+| Guide pilier | « Tout savoir sur ses prix », qui relie 10 à 20 articles | 3 000 mots et plus | V2 |
+| Comparatif ou liste | « Tarif à l’heure, à la journée ou au projet : que choisir » | 1 500 mots | V2 |
 | Leçon de formation | Une leçon courte avec exercice | 500 à 1 000 mots + vidéo | V3 |
 
 **Flux de rédaction**
@@ -180,10 +185,10 @@ Google n'affiche plus les FAQ enrichies pour la plupart des sites, mais le balis
 
 **Maillage interne vers les outils**
 
-- Chaque article est rattaché à un outil principal dans le CMS. Un encadré « Calcule-le directement » s'affiche après le premier tiers de l'article et en fin d'article.
+- Chaque article est rattaché à un outil principal dans le CMS. Un encadré vers l'outil s'affiche après le premier tiers de l'article et en fin d'article.
 - Chaque page d'outil liste automatiquement les 5 derniers articles rattachés.
 - Chaque article affiche 3 articles de la même catégorie.
-- Le texte des liens décrit la cible (« calculer les marches de ton escalier »), jamais « cliquez ici ».
+- Le texte des liens décrit la cible (« calculer ton prix de vente »), jamais « cliquez ici ».
 
 **Suivi**
 
@@ -212,7 +217,7 @@ Connexion par e-mail et mot de passe (Laravel Breeze ou Fortify), double authent
 | Tableau de bord | Articles publiés, brouillons, dernières modifications | Vues, calculs et inscriptions par contenu (V2) |
 | Articles | Liste, filtres, édition Tiptap, catégorie, outil lié, image, panneau SEO, prévisualisation | Planification, relecture, historique des versions (V2) |
 | Idées d'articles | Liste simple : question, mot-clé, outil lié, statut | Import depuis Search Console (V2) |
-| Catégories | Nom, slug, introduction, SEO, ordre | Pages thème qui regroupent catégories et outils (V2) |
+| Catégories | Nom, slug, introduction, SEO, ordre | Pages domaine qui regroupent catégories et outils (V2) |
 | Pages d'outil | Introduction, mode d'emploi, FAQ, SEO, composant Vue choisi dans une liste | Paramètres par défaut réglables, version payante (V3) |
 | Pages fixes | À propos, Mentions légales, Confidentialité | Pages d’atterrissage libres (V2) |
 | Auteurs | Nom, photo, biographie, liens | Plusieurs auteurs (V2) |
@@ -248,11 +253,34 @@ Connexion par e-mail et mot de passe (Laravel Breeze ou Fortify), double authent
 
 Le HTML des articles est nettoyé côté serveur à l'enregistrement (liste blanche de balises), pour bloquer tout script injecté.
 
-## Thème et premier outil (section remplaçable)
+## Domaines et premiers outils
 
-Thème par défaut : le chantier, pour les particuliers et artisans qui construisent ou rénovent. Premier outil : le calcul d'escalier droit, avec dessin et export PDF. Si tu choisis les créateurs qui vendent, seule cette section change.
+Un domaine regroupe des outils, des guides et, plus tard, des formations. En ajouter un ne demande ni nouveau design ni nouveau code de page.
 
-**Calculateur d'escalier droit, V1**
+| Domaine | Ce qu'on y règle | Ouverture |
+| --- | --- | --- |
+| Argent et travail | Prix de vente, marge, tarif de freelance, puis facture, devis et budget | V1, domaine principal |
+| Maison | L'escalier, puis d'autres outils selon la demande | V1, un outil et trois guides |
+| Numérique | Images, PDF, mots de passe | Après la demande AdSense |
+
+**Outils de la V1**
+
+| Outil | Ce qu'il fait | État |
+| --- | --- | --- |
+| Prix de vente et marge | À partir des coûts et de la marge voulue, donne le prix de vente, la marge et le taux de marque ; marche aussi à l'envers | À construire |
+| Tarif de freelance | À partir du revenu voulu, des charges et des jours réellement vendus, donne le tarif à la journée et à l'heure | À construire |
+| Calcul d'escalier droit | Voir plus bas | Fait |
+
+**Outils suivants (V1.x) :** facture et devis en PDF, budget du mois, compression d'images. La facture vient après, car les mentions obligatoires changent selon le pays.
+
+Les taux de TVA, de charges et d'impôts ne sont jamais imposés par l'outil : le visiteur les saisit, car ils dépendent de son pays et de son statut.
+
+**Les 15 premiers articles (piste)**
+
+- **Argent et travail (12) :** calculer son prix de vente, marge ou taux de marque, fixer son tarif de freelance, coût de revient, seuil de rentabilité, tarif à l'heure ou au projet, combien de jours un freelance vend vraiment par an, faire une remise sans perdre d'argent, augmenter ses prix, frais oubliés quand on vend en ligne, prix hors taxes ou toutes taxes, annoncer son prix à un client.
+- **Maison (3) :** hauteur de marche, formule de Blondel, échappée d'un escalier.
+
+**Calculateur d'escalier droit (fait)**
 
 | Entrée | Unité | Obligatoire | Valeur par défaut |
 | --- | --- | --- | --- |
@@ -283,20 +311,16 @@ Thème par défaut : le chantier, pour les particuliers et artisans qui construi
 - Lien de partage : les valeurs sont dans l'URL (`?h=280&l=350`), pour partager ou revenir au calcul.
 - Bouton « Copier les résultats ».
 
-**Règles du composant**
+**Règles du composant (valables pour tous les outils)**
 
 - La logique de calcul est un module JavaScript pur, couvert par des tests (Vitest) avec au moins 10 cas vérifiés à la main.
 - Le composant pèse moins de 60 Ko compressé, PDF compris (jsPDF chargé seulement au clic).
 - Aucun envoi au serveur, sauf un compteur anonyme « calcul lancé », une fois par visite.
 - Un emplacement publicitaire au plus dans la zone de l'outil, jamais entre un champ et son résultat.
 
-**Texte de la page en Blade (environ 800 à 1 200 mots) :** à quoi sert l'outil, comment mesurer la hauteur à monter, la formule de Blondel expliquée simplement, un exemple chiffré avec capture, 5 à 8 questions fréquentes, liens vers les articles liés.
-
-**Les 15 premiers articles (piste) :** hauteur de marche idéale, formule de Blondel, calculer un escalier quart tournant, échappée minimale, largeur d'escalier, escalier en béton ou en bois, budget d'un escalier, mesurer une trémie, erreurs courantes, garde-corps et main courante, escalier extérieur, escalier de cave, marches et contremarches, pente d'escalier, escalier dans un petit espace.
+**Texte de la page en Blade, pour chaque outil (environ 800 à 1 200 mots) :** à quoi sert l'outil, comment trouver les valeurs à saisir, la règle de calcul expliquée simplement, un exemple chiffré avec capture, 5 à 8 questions fréquentes, liens vers les articles liés.
 
 Les repères de confort (hauteur de marche 16 à 18 cm, giron 25 à 32 cm, échappée 190 cm au moins) sont des repères courants. Les textes réglementaires varient selon le pays et le type de bâtiment, et la page doit le dire.
-
-**Variante si tu choisis les créateurs qui vendent :** premier outil = calcul du prix de revient et du prix de vente d'un savon ou d'une bougie (ingrédients, emballage, temps, frais de plateforme, marge), avec fiche PDF. Mêmes règles de composant, même structure de page.
 
 ## Publicité, cookies et RGPD
 
@@ -333,9 +357,9 @@ La liste d’e-mails commence dès la V1 avec un simple formulaire, car chaque i
 | Formulaire d’inscription (e-mail seul) sur l’accueil, les articles et les pages d’outil | V1 |
 | Double confirmation par e-mail (double opt-in), case de consentement non cochée | V1 |
 | Stockage dans la table `subscribers`, export CSV, lien de désinscription | V1 |
-| Guide PDF offert à l’inscription (par exemple « Checklist escalier ») | V2 |
+| Guide PDF offert à l’inscription (par exemple « Fixer ses prix : la checklist ») | V2 |
 | Lettre régulière avec les nouveaux articles et outils | V2 |
-| Séquence de bienvenue automatique, segments par thème | V3 |
+| Séquence de bienvenue automatique, segments par domaine | V3 |
 | Annonce des formations aux inscrits | V3 |
 
 L’envoi passe par un service d’e-mails transactionnels avec une offre gratuite, branché sur le mailer Laravel, et non par le serveur lui-même, pour ne pas finir en spam. Le choix du service reste à faire.
@@ -346,9 +370,9 @@ Les revenus s’ajoutent un par un, chacun quand le trafic le justifie. AdSense 
 
 | Étape | Source de revenus | Ce qu’il faut côté site | Déclencheur |
 | --- | --- | --- | --- |
-| V1 | Google AdSense | Emplacements fixes, bannière de consentement, `ads.txt` | Outil + 15 articles en ligne |
-| V2 | Affiliation (matériaux, outillage, logiciels) | Liens marqués `rel="sponsored"`, mention d’affiliation sur la page | 1 000 visites par mois |
-| V2 | Petits produits numériques (modèles PDF, plans) | Fiche produit, paiement, lien de téléchargement | 100 inscrits à la liste |
+| V1 | Google AdSense | Emplacements fixes, bannière de consentement, `ads.txt` | 3 outils + 15 articles en ligne |
+| V2 | Affiliation (logiciels, services, matériel) | Liens marqués `rel="sponsored"`, mention d’affiliation sur la page | 1 000 visites par mois |
+| V2 | Petits produits numériques (modèles PDF, tableaux) | Fiche produit, paiement, lien de téléchargement | 100 inscrits à la liste |
 | V3 | Mini-formations payantes | Module formations, espace membre, paiement | Formations gratuites suivies |
 | V3 | Version avancée des outils | Fonctions réservées aux membres, abonnement | Demandes répétées des visiteurs |
 | V4 | Partenariats et sponsors | Pages ou articles sponsorisés, clairement signalés | Audience stable |
@@ -386,16 +410,16 @@ La V1 se construit en quatre phases de deux semaines, à temps partiel. Les arti
 
 *Diagram: La V1 tient en huit semaines, puis la demande AdSense (planning V1 · 4 phases de 2 semaines, puis la demande AdSense)*
 
-Après la mise en ligne, le rythme passe à deux articles par semaine. Le deuxième outil ne démarre qu'une fois la demande AdSense envoyée.
+Après la mise en ligne, le rythme passe à deux articles par semaine. Les outils suivants, au-delà des trois de la V1, ne démarrent qu'une fois la demande AdSense envoyée.
 
 **Critères de fin de V1**
 
-- [ ] Le calculateur donne les bons résultats sur les 10 cas de test.
+- [ ] Chaque outil donne les bons résultats sur ses 10 cas de test.
 - [ ] Toutes les pages publiques passent PageSpeed Insights mobile avec un score de 90 ou plus.
 - [ ] Sitemap envoyé dans Search Console, sans erreur.
 - [ ] Bannière de consentement active et testée depuis une adresse européenne (VPN).
 - [ ] Sauvegarde restaurée une fois avec succès sur un serveur de test.
-- [ ] 15 articles publiés, chacun relié à l'outil.
+- [ ] 15 articles publiés, chacun relié à un outil.
 
 ## Feuille de route par versions
 
@@ -405,22 +429,22 @@ Chaque version démarre quand la précédente a montré un résultat mesuré, pa
 | --- | --- | --- |
 | V1 Lancement | Site en ligne, indexé, accepté par AdSense | Fin du planning V1 |
 | V1.x Rythme | 2 articles par semaine, un nouvel outil par mois | Mise en ligne V1 |
-| V2 Croissance | CMS plus complet, lettre d'e-mails, affiliation, pages thème | 30 articles et 1 000 visites par mois |
+| V2 Croissance | CMS plus complet, lettre d'e-mails, affiliation, pages domaine | 30 articles et 1 000 visites par mois |
 | V3 Formations et ventes | Formations, espace membre, premiers revenus hors publicité | 100 inscrits et une plateforme de paiement validée |
-| V4 Élargir | Thèmes voisins ou version anglaise, autres auteurs, partenariats | Revenus stables sur 6 mois |
+| V4 Élargir | Nouveaux domaines ou version anglaise, autres auteurs, partenariats | Revenus stables sur 6 mois |
 
 **Ce que chaque module gagne à chaque version**
 
 | Module | V1 | V2 | V3 | V4 |
 | --- | --- | --- | --- | --- |
 | Blog | Articles, tutoriels, catégories, auteur | Guides piliers, comparatifs, relecture, planification | Leçons liées aux articles | Plusieurs auteurs, autre langue |
-| Outils | Calcul d’escalier | Escalier quart tournant, béton, carrelage | Version avancée pour membres | Outils d’un thème voisin |
-| Thèmes | Catégories | Pages thème | Formations dans les pages thème | Nouveaux thèmes |
-| CMS | Contenus, médias, SEO, redirections | Historique, planification, statistiques, rôle rédacteur | Formations, ventes, rôle formateur | Gestion multi-thème ou multi-langue |
-| E-mails | Inscription et double opt-in | Guide offert, lettre régulière | Séquences, segments | Lettres par thème |
+| Outils | Prix de vente et marge, tarif de freelance, escalier | Facture, devis, budget, images | Version avancée pour membres | Outils de nouveaux domaines |
+| Domaines | Argent et travail, Maison | Numérique, pages domaine | Formations dans les pages domaine | Nouveaux domaines |
+| CMS | Contenus, médias, SEO, redirections | Historique, planification, statistiques, rôle rédacteur | Formations, ventes, rôle formateur | Gestion multi-langue |
+| E-mails | Inscription et double opt-in | Guide offert, lettre régulière | Séquences, segments | Lettres par domaine |
 | Monétisation | AdSense | Affiliation, produits PDF | Formations, abonnement | Sponsors |
 | Comptes | Administrateur | Rédacteurs | Membres inscrits | Équipe élargie |
-| Statistiques | Mesure sans cookie, compteur de calculs | Tableau de bord par contenu | Revenus par contenu | Comparaison par thème |
+| Statistiques | Mesure sans cookie, compteur de calculs | Tableau de bord par contenu | Revenus par contenu | Comparaison par domaine |
 
 **Encaissement depuis Madagascar**
 
@@ -430,7 +454,7 @@ Chaque version démarre quand la précédente a montré un résultat mesuré, pa
 
 ## Points à vérifier
 
-- [ ] Choisir le thème : chantier (par défaut) ou créateurs qui vendent. Seule la section Thème et premier outil change.
+- [x] Choisir le thème : plusieurs domaines, lancement par Argent et travail (décidé le 22 décembre 2026).
 - [ ] Choisir le nom de marque final (pratiko reste le nom de code) et vérifier que le nom de domaine est libre.
 - [ ] Créer le dépôt GitHub pratiko, pour que le projet préparé y soit poussé.
 - [ ] Commander le VPS-1 OVHcloud en vérifiant la gamme et le prix annuel affichés.

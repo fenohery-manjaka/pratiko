@@ -1,7 +1,7 @@
 # pratiko — règles pour les agents
 
 Projet personnel de Fenohery (pas un projet Symbiotek) : une plateforme de
-contenus sur un seul thème (blog, outils gratuits, plus tard formations et
+contenus sur plusieurs domaines, sans métier en vedette (blog, outils gratuits, plus tard formations et
 liste d'e-mails), financée d'abord par AdSense. Les règles ci-dessous priment ;
 le bloc Laravel Boost plus bas donne les conventions du framework (il est
 régénéré par `php artisan boost:update`, ne rien écrire dedans).
