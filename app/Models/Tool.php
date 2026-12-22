@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * Page d'un outil gratuit : texte en Blade, calculateur en composant Vue.
@@ -69,6 +70,35 @@ class Tool extends Model
     public function viteEntry(): ?string
     {
         return config("pratiko.tool_components.{$this->component_key}.entry");
+    }
+
+    /**
+     * Ce que le visiteur veut faire avec l'outil, pour la liste « Je veux… » de l'accueil.
+     */
+    public function goal(): ?string
+    {
+        return config("pratiko.tool_components.{$this->component_key}.goal");
+    }
+
+    /**
+     * Slug de la catégorie (le domaine) où l'accueil range l'outil.
+     */
+    public function domainSlug(): ?string
+    {
+        return config("pratiko.tool_components.{$this->component_key}.domain");
+    }
+
+    /**
+     * Guide publié le plus récent qui renvoie vers cet outil.
+     *
+     * @return HasOne<Post, $this>
+     */
+    public function latestGuide(): HasOne
+    {
+        return $this->hasOne(Post::class)->ofMany(
+            ['published_at' => 'max', 'id' => 'max'],
+            fn ($query) => $query->published(),
+        );
     }
 
     /**

@@ -42,6 +42,7 @@
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <link rel="alternate" type="application/rss+xml" title="{{ $siteName }} : les guides" href="{{ route('blog.feed') }}">
 
+        @fonts('figtree')
         @vite('resources/css/site.css')
         {{ $head ?? '' }}
         @stack('ads')
@@ -52,8 +53,8 @@
 
         <script type="application/ld+json">{!! \App\Support\StructuredData::toJson(\App\Support\StructuredData::graph($seo, $settings)) !!}</script>
     </head>
-    <body class="flex min-h-screen flex-col bg-stone-50 font-sans text-stone-900 antialiased">
-        <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Aller au contenu</a>
+    <body class="flex min-h-screen flex-col bg-white font-sans text-ink antialiased">
+        <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-tool focus:bg-accent focus:px-3 focus:py-2 focus:font-semibold focus:text-white">Aller au contenu</a>
 
         <x-site.header :site-name="$siteName" />
 

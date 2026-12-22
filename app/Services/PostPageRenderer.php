@@ -4,9 +4,9 @@ namespace App\Services;
 
 use App\Models\Post;
 use App\Support\ArticleSchema;
+use App\Support\HtmlText;
 use App\Support\Seo;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Str;
 
 /**
  * Page publique d'un article, partagée par le blog et l'aperçu du CMS.
@@ -36,7 +36,7 @@ class PostPageRenderer
             'preview' => $preview,
             'seo' => new Seo(
                 title: $post->seo_title ?: $post->title,
-                description: $post->seo_description ?: ($post->excerpt ?: self::textExcerpt($post->body_html)),
+                description: $post->seo_description ?: ($post->excerpt ?: HtmlText::excerpt($post->body_html)),
                 canonical: $post->canonical_url ?: $post->url(),
                 image: $post->cover?->url(),
                 imageWidth: $post->cover?->width,
@@ -46,7 +46,7 @@ class PostPageRenderer
                 analytics: ! $preview,
                 breadcrumbs: [
                     ['name' => 'Accueil', 'url' => route('home')],
-                    ['name' => 'Blog', 'url' => route('blog.index')],
+                    ['name' => 'Guides', 'url' => route('blog.index')],
                     ['name' => $post->category->name, 'url' => $post->category->url()],
                     ['name' => $post->title, 'url' => $post->url()],
                 ],
@@ -57,7 +57,7 @@ class PostPageRenderer
 
     /**
      * Coupe le HTML après le bloc de premier niveau qui termine le premier tiers,
-     * pour placer l'encadré « Calcule-le directement ».
+     * pour placer l'encadré « Fais-le directement ».
      *
      * @return array{0: string, 1: string}
      */
@@ -108,15 +108,5 @@ class PostPageRenderer
         }
 
         return $ends;
-    }
-
-    /**
-     * Description de secours : le début du texte de l'article.
-     */
-    private static function textExcerpt(string $html): string
-    {
-        $text = Str::squish(html_entity_decode(strip_tags(str_replace('<', ' <', $html)), ENT_QUOTES | ENT_HTML5));
-
-        return Str::limit($text, Seo::DESCRIPTION_MAX - 1, '…', preserveWords: true);
     }
 }

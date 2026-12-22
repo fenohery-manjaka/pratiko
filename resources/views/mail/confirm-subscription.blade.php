@@ -1,6 +1,6 @@
 Bonjour,
 
-Tu as demandé à recevoir les nouveautés de {{ $siteName }} : nouveaux guides et nouveaux calculateurs.
+Tu as demandé à recevoir les nouveautés de {{ $siteName }} : nouveaux guides et nouveaux outils.
 
 Pour confirmer ton inscription, ouvre ce lien :
 {{ $confirmUrl }}

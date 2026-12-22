@@ -15,8 +15,8 @@
         @endpush
     @endonce
 
-    <aside class="my-8 min-h-[280px] overflow-hidden" aria-label="Publicité">
-        <p class="mb-1 text-center text-xs uppercase tracking-wide text-stone-400">Publicité</p>
+    <aside class="my-10 min-h-[280px] overflow-hidden border-y border-rule py-3" aria-label="Publicité">
+        <p class="mb-1.5 text-center text-xs text-muted">Publicité</p>
         <ins class="adsbygoogle block min-h-[250px]"
              data-ad-client="{{ $client }}"
              data-ad-slot="{{ $slot }}"

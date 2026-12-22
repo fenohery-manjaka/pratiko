@@ -1,21 +1,20 @@
 @props(['siteName'])
 
-<header class="border-b border-stone-200 bg-white">
-    <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-        <a href="{{ route('home') }}" class="flex items-center gap-2 text-lg font-bold tracking-tight text-stone-900">
-            <span aria-hidden="true" class="grid size-8 place-items-center rounded-md bg-amber-700 text-sm font-black text-white">p</span>
-            {{ $siteName }}
+<header class="bg-forest text-white">
+    <div class="site-container flex min-h-16 items-center justify-between gap-3 sm:min-h-20">
+        <a href="{{ route('home') }}" class="-ml-1 flex min-h-11 items-center rounded-tool px-1 text-[1.375rem] sm:text-2xl" aria-label="{{ $siteName }}, accueil">
+            <x-site.logo :name="$siteName" dark />
         </a>
 
         <nav aria-label="Navigation principale">
-            <ul class="flex items-center gap-1 text-sm font-medium sm:gap-3">
+            <ul class="-mr-2 flex items-center text-[0.9375rem] sm:-mr-3 sm:text-base">
                 @foreach (\App\Support\SiteNavigation::main() as $item)
                     <li>
                         <a href="{{ $item['url'] }}"
                            @class([
-                               'rounded-md px-2 py-2 hover:bg-stone-100 hover:text-amber-800',
-                               'text-amber-800' => $item['active'],
-                               'text-stone-700' => ! $item['active'],
+                               'flex min-h-11 items-center px-2 underline-offset-8 hover:text-white hover:underline sm:px-3.5',
+                               'font-semibold text-white underline decoration-accent-light decoration-2' => $item['active'],
+                               'text-white/85' => ! $item['active'],
                            ])
                            @if ($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a>
                     </li>

@@ -25,12 +25,12 @@ class BlogController extends Controller
             'posts' => $posts,
             'categories' => Category::query()->whereHas('posts', fn ($query) => $query->published())->orderBy('position')->get(),
             'seo' => new Seo(
-                title: $page > 1 ? "Guides et conseils, page {$page}" : 'Guides et conseils pour ton chantier',
-                description: 'Tous les guides du blog : réponses claires, exemples chiffrés et liens vers les calculateurs gratuits.',
+                title: $page > 1 ? "Guides pratiques, page {$page}" : 'Guides pratiques et exemples chiffrés',
+                description: 'Tous les guides de pratiko : des réponses claires, des exemples chiffrés et les outils gratuits pour passer à l\'action.',
                 canonical: $page > 1 ? route('blog.index', ['page' => $page]) : route('blog.index'),
                 breadcrumbs: [
                     ['name' => 'Accueil', 'url' => route('home')],
-                    ['name' => 'Blog', 'url' => route('blog.index')],
+                    ['name' => 'Guides', 'url' => route('blog.index')],
                 ],
             ),
         ]);
@@ -54,7 +54,7 @@ class BlogController extends Controller
                 canonical: $page > 1 ? route('blog.category', [$category, 'page' => $page]) : route('blog.category', $category),
                 breadcrumbs: [
                     ['name' => 'Accueil', 'url' => route('home')],
-                    ['name' => 'Blog', 'url' => route('blog.index')],
+                    ['name' => 'Guides', 'url' => route('blog.index')],
                     ['name' => $category->name, 'url' => route('blog.category', $category)],
                 ],
                 schemas: [[

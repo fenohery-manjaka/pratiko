@@ -15,8 +15,8 @@ final class SiteNavigation
     public static function main(): array
     {
         $items = [
+            ['label' => 'Guides', 'route' => 'blog.index', 'pattern' => 'blog.*'],
             ['label' => 'Outils', 'route' => 'tools.index', 'pattern' => 'tools.*'],
-            ['label' => 'Blog', 'route' => 'blog.index', 'pattern' => 'blog.*'],
             ['label' => 'À propos', 'route' => 'pages.about', 'pattern' => 'pages.about'],
         ];
 

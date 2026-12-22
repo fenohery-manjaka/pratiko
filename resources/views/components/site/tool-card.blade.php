@@ -1,7 +1,10 @@
 @props(['tool'])
 
-<a href="{{ route('tools.show', $tool) }}" class="group block h-full rounded-xl border border-stone-200 bg-white p-5 transition hover:border-amber-700 hover:shadow-sm">
-    <h3 class="text-lg font-bold text-stone-900 group-hover:text-amber-800">{{ $tool->name }}</h3>
-    <p class="mt-2 text-stone-700">{{ $tool->seo_description }}</p>
-    <span class="mt-3 inline-block text-sm font-semibold text-amber-800">Ouvrir le calculateur →</span>
+{{-- Ligne de la liste des outils : nom, résumé, action. --}}
+<a href="{{ route('tools.show', $tool) }}" class="group flex flex-col gap-2 border-b border-rule py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+    <div class="max-w-2xl">
+        <h2 class="font-display text-[1.375rem] leading-tight font-semibold tracking-[-0.02em] text-ink group-hover:text-accent sm:text-2xl">{{ $tool->name }}</h2>
+        <p class="mt-1.5 text-muted">{{ $tool->summary ?: $tool->seo_description }}</p>
+    </div>
+    <span class="link-arrow">Ouvrir l'outil <x-site.arrow /></span>
 </a>

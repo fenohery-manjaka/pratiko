@@ -278,28 +278,31 @@ const champsOptions: { champ: ChampEscalier; libelle: string; aide: string }[] =
     ];
 
 function classeVoyant(ok: boolean): string {
-    return ok ? 'bg-emerald-600' : 'bg-red-600';
+    return ok ? 'bg-accent' : 'bg-alert';
 }
 </script>
 
 <template>
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+    <div
+        class="rounded-panel border-rule shadow-panel grid overflow-hidden border bg-white lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]"
+    >
         <form
-            class="space-y-4 rounded-xl border border-stone-200 bg-white p-4 sm:p-5"
+            class="bg-surface border-rule space-y-5 border-b p-[1.125rem] sm:p-7 lg:border-r lg:border-b-0"
             novalidate
             @submit.prevent
         >
+            <h2 class="title-sm">Tes mesures</h2>
             <div>
                 <label
                     for="escalier-hauteur"
-                    class="block text-sm font-semibold text-stone-800"
+                    class="text-ink block font-semibold"
                 >
                     Hauteur à monter
-                    <span class="font-normal text-stone-500"
+                    <span class="font-normal text-muted"
                         >(sol fini à sol fini)</span
                     >
                 </label>
-                <div class="mt-1 flex items-stretch">
+                <div class="mt-1.5 flex items-stretch">
                     <input
                         id="escalier-hauteur"
                         v-model="valeurs.hauteur"
@@ -307,19 +310,23 @@ function classeVoyant(ok: boolean): string {
                         inputmode="decimal"
                         autocomplete="off"
                         placeholder="ex. 280"
-                        class="block w-full rounded-l-lg border border-stone-300 px-3 py-3 text-lg focus:border-amber-700 focus:ring-2 focus:ring-amber-700/30 focus:outline-none"
+                        class="rounded-l-tool border-field text-ink relative block min-h-14 w-full min-w-0 border bg-white px-3.5 text-2xl font-semibold tabular-nums placeholder:font-normal placeholder:text-muted focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
                         :aria-invalid="erreurs.hauteur ? 'true' : undefined"
                         aria-describedby="escalier-hauteur-aide"
                     />
                     <span
-                        class="grid place-items-center rounded-r-lg border border-l-0 border-stone-300 bg-stone-100 px-3 text-stone-600"
+                        class="rounded-r-tool border-field grid place-items-center border border-l-0 bg-white px-3.5 text-muted"
                         >cm</span
                     >
                 </div>
                 <p
                     id="escalier-hauteur-aide"
-                    class="mt-1 text-sm"
-                    :class="erreurs.hauteur ? 'text-red-700' : 'text-stone-500'"
+                    class="mt-1.5 text-sm"
+                    :class="
+                        erreurs.hauteur
+                            ? 'text-alert font-semibold'
+                            : 'text-muted'
+                    "
                 >
                     {{ erreurs.hauteur ?? 'Le seul champ obligatoire.' }}
                 </p>
@@ -327,15 +334,17 @@ function classeVoyant(ok: boolean): string {
 
             <button
                 type="button"
-                class="flex w-full items-center justify-between rounded-lg border border-stone-200 px-3 py-2 text-left text-sm font-semibold text-stone-800 hover:border-amber-700"
+                class="border-rule text-ink flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 border-t pt-3 text-left font-semibold hover:text-accent"
                 :aria-expanded="optionsOuvertes"
                 aria-controls="escalier-options"
                 @click="optionsOuvertes = !optionsOuvertes"
             >
                 Plus d'options (reculement, trémie…)
-                <span aria-hidden="true">{{
-                    optionsOuvertes ? '−' : '+'
-                }}</span>
+                <span
+                    aria-hidden="true"
+                    class="text-2xl leading-none font-normal text-accent"
+                    >{{ optionsOuvertes ? '−' : '+' }}</span
+                >
             </button>
 
             <div
@@ -346,34 +355,34 @@ function classeVoyant(ok: boolean): string {
                 <div v-for="option in champsOptions" :key="option.champ">
                     <label
                         :for="`escalier-${option.champ}`"
-                        class="block text-sm font-semibold text-stone-800"
+                        class="text-ink block font-semibold"
                         >{{ option.libelle }}</label
                     >
-                    <div class="mt-1 flex items-stretch">
+                    <div class="mt-1.5 flex items-stretch">
                         <input
                             :id="`escalier-${option.champ}`"
                             v-model="valeurs[option.champ]"
                             type="text"
                             inputmode="decimal"
                             autocomplete="off"
-                            class="block w-full rounded-l-lg border border-stone-300 px-3 py-2.5 focus:border-amber-700 focus:ring-2 focus:ring-amber-700/30 focus:outline-none"
+                            class="rounded-l-tool border-field text-ink relative block min-h-12 w-full min-w-0 border bg-white px-3.5 text-lg tabular-nums focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
                             :aria-invalid="
                                 erreurs[option.champ] ? 'true' : undefined
                             "
                             :aria-describedby="`escalier-${option.champ}-aide`"
                         />
                         <span
-                            class="grid place-items-center rounded-r-lg border border-l-0 border-stone-300 bg-stone-100 px-3 text-stone-600"
+                            class="rounded-r-tool border-field grid place-items-center border border-l-0 bg-white px-3.5 text-muted"
                             >cm</span
                         >
                     </div>
                     <p
                         :id="`escalier-${option.champ}-aide`"
-                        class="mt-1 text-xs"
+                        class="mt-1 text-sm"
                         :class="
                             erreurs[option.champ]
-                                ? 'text-red-700'
-                                : 'text-stone-500'
+                                ? 'text-alert font-semibold'
+                                : 'text-muted'
                         "
                     >
                         {{ erreurs[option.champ] ?? option.aide }}
@@ -382,48 +391,63 @@ function classeVoyant(ok: boolean): string {
             </div>
         </form>
 
-        <section aria-live="polite" class="min-w-0 space-y-4">
+        <section
+            aria-live="polite"
+            class="min-w-0 space-y-5 p-[1.125rem] sm:p-7"
+        >
+            <h2 class="title-sm">Résultat</h2>
+
             <div
                 v-if="!resultat"
-                class="rounded-xl border border-dashed border-stone-300 bg-white p-6 text-stone-600"
+                class="rounded-tool bg-surface grid min-h-64 place-items-center p-6 text-center"
             >
-                Saisis la hauteur à monter pour voir le nombre de marches, le
-                giron et le dessin de ton escalier.
+                <p class="max-w-sm text-muted">
+                    Saisis la hauteur à monter pour voir le nombre de marches,
+                    le giron et le dessin de ton escalier.
+                </p>
             </div>
 
             <template v-else>
-                <dl class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    <div
-                        class="rounded-xl border border-stone-200 bg-white p-3"
-                    >
-                        <dt class="text-xs text-stone-500">Marches</dt>
-                        <dd class="text-2xl font-bold text-stone-900">
+                <dl
+                    class="border-rule grid grid-cols-2 gap-x-6 border-t sm:grid-cols-3"
+                >
+                    <div class="border-rule border-b py-3.5">
+                        <dt class="text-[0.9375rem] text-muted">Marches</dt>
+                        <dd
+                            class="font-display text-[2.125rem] leading-tight font-semibold text-accent tabular-nums"
+                        >
                             {{ resultat.nombreHauteurs }}
                         </dd>
-                        <dd class="text-xs text-stone-500">
+                        <dd class="text-sm text-muted">
                             {{ resultat.nombreGirons }} girons
                         </dd>
                     </div>
-                    <div
-                        class="rounded-xl border border-stone-200 bg-white p-3"
-                    >
-                        <dt class="text-xs text-stone-500">
+                    <div class="border-rule border-b py-3.5">
+                        <dt class="text-[0.9375rem] text-muted">
                             Hauteur de marche
                         </dt>
-                        <dd class="text-2xl font-bold text-stone-900">
+                        <dd
+                            class="font-display text-[2.125rem] leading-tight font-semibold text-accent tabular-nums"
+                        >
                             {{ formater(resultat.hauteurMarche) }}
-                            <span class="text-base font-normal">cm</span>
+                            <span
+                                class="font-sans text-base font-normal text-muted"
+                                >cm</span
+                            >
                         </dd>
                     </div>
-                    <div
-                        class="rounded-xl border border-stone-200 bg-white p-3"
-                    >
-                        <dt class="text-xs text-stone-500">Giron</dt>
-                        <dd class="text-2xl font-bold text-stone-900">
+                    <div class="border-rule border-b py-3.5">
+                        <dt class="text-[0.9375rem] text-muted">Giron</dt>
+                        <dd
+                            class="font-display text-[2.125rem] leading-tight font-semibold text-accent tabular-nums"
+                        >
                             {{ formater(resultat.giron) }}
-                            <span class="text-base font-normal">cm</span>
+                            <span
+                                class="font-sans text-base font-normal text-muted"
+                                >cm</span
+                            >
                         </dd>
-                        <dd class="text-xs text-stone-500">
+                        <dd class="text-sm text-muted">
                             {{
                                 resultat.modeGiron === 'blondel'
                                     ? 'par Blondel'
@@ -431,11 +455,9 @@ function classeVoyant(ok: boolean): string {
                             }}
                         </dd>
                     </div>
-                    <div
-                        class="rounded-xl border border-stone-200 bg-white p-3"
-                    >
+                    <div class="border-rule border-b py-3.5">
                         <dt
-                            class="flex items-center gap-1.5 text-xs text-stone-500"
+                            class="flex items-center gap-1.5 text-[0.9375rem] text-muted"
                         >
                             <span
                                 class="inline-block size-2.5 rounded-full"
@@ -444,11 +466,16 @@ function classeVoyant(ok: boolean): string {
                             ></span>
                             Blondel (2h + g)
                         </dt>
-                        <dd class="text-2xl font-bold text-stone-900">
+                        <dd
+                            class="text-ink font-display text-2xl font-semibold tabular-nums"
+                        >
                             {{ formater(resultat.blondel) }}
-                            <span class="text-base font-normal">cm</span>
+                            <span
+                                class="font-sans text-base font-normal text-muted"
+                                >cm</span
+                            >
                         </dd>
-                        <dd class="text-xs text-stone-500">
+                        <dd class="text-sm text-muted">
                             {{
                                 resultat.blondelOk
                                     ? 'dans le repère 60 – 64'
@@ -456,55 +483,61 @@ function classeVoyant(ok: boolean): string {
                             }}
                         </dd>
                     </div>
-                    <div
-                        class="rounded-xl border border-stone-200 bg-white p-3"
-                    >
-                        <dt class="text-xs text-stone-500">Reculement</dt>
-                        <dd class="text-2xl font-bold text-stone-900">
+                    <div class="border-rule border-b py-3.5">
+                        <dt class="text-[0.9375rem] text-muted">Reculement</dt>
+                        <dd
+                            class="text-ink font-display text-2xl font-semibold tabular-nums"
+                        >
                             {{ formater(resultat.reculement, 0) }}
-                            <span class="text-base font-normal">cm</span>
+                            <span
+                                class="font-sans text-base font-normal text-muted"
+                                >cm</span
+                            >
                         </dd>
                     </div>
-                    <div
-                        class="rounded-xl border border-stone-200 bg-white p-3"
-                    >
+                    <div class="border-rule border-b py-3.5">
                         <dt
-                            class="flex items-center gap-1.5 text-xs text-stone-500"
+                            class="flex items-center gap-1.5 text-[0.9375rem] text-muted"
                         >
                             <span
                                 class="inline-block size-2.5 rounded-full"
                                 :class="
                                     resultat.niveauAngle === 'confort'
-                                        ? 'bg-emerald-600'
+                                        ? 'bg-accent'
                                         : resultat.niveauAngle === 'raide'
-                                          ? 'bg-amber-500'
-                                          : 'bg-red-600'
+                                          ? 'bg-warn'
+                                          : 'bg-alert'
                                 "
                                 aria-hidden="true"
                             ></span>
                             Pente
                         </dt>
-                        <dd class="text-2xl font-bold text-stone-900">
+                        <dd
+                            class="text-ink font-display text-2xl font-semibold tabular-nums"
+                        >
                             {{ formater(resultat.angle) }}°
                         </dd>
                     </div>
-                    <div
-                        class="rounded-xl border border-stone-200 bg-white p-3"
-                    >
-                        <dt class="text-xs text-stone-500">
+                    <div class="border-rule border-b py-3.5">
+                        <dt class="text-[0.9375rem] text-muted">
                             Longueur du limon
                         </dt>
-                        <dd class="text-2xl font-bold text-stone-900">
+                        <dd
+                            class="text-ink font-display text-2xl font-semibold tabular-nums"
+                        >
                             {{ formater(resultat.limon, 0) }}
-                            <span class="text-base font-normal">cm</span>
+                            <span
+                                class="font-sans text-base font-normal text-muted"
+                                >cm</span
+                            >
                         </dd>
                     </div>
                     <div
                         v-if="resultat.echappee !== null"
-                        class="rounded-xl border border-stone-200 bg-white p-3"
+                        class="border-rule border-b py-3.5"
                     >
                         <dt
-                            class="flex items-center gap-1.5 text-xs text-stone-500"
+                            class="flex items-center gap-1.5 text-[0.9375rem] text-muted"
                         >
                             <span
                                 class="inline-block size-2.5 rounded-full"
@@ -513,9 +546,14 @@ function classeVoyant(ok: boolean): string {
                             ></span>
                             Échappée
                         </dt>
-                        <dd class="text-2xl font-bold text-stone-900">
+                        <dd
+                            class="text-ink font-display text-2xl font-semibold tabular-nums"
+                        >
                             {{ formater(resultat.echappee) }}
-                            <span class="text-base font-normal">cm</span>
+                            <span
+                                class="font-sans text-base font-normal text-muted"
+                                >cm</span
+                            >
                         </dd>
                     </div>
                 </dl>
@@ -524,11 +562,11 @@ function classeVoyant(ok: boolean): string {
                     <li
                         v-for="alerte in resultat.alertes"
                         :key="alerte.code"
-                        class="rounded-lg border p-3 text-sm"
+                        class="rounded-tool border-l-[3px] p-3.5 text-[0.9375rem]"
                         :class="
                             alerte.niveau === 'danger'
-                                ? 'border-red-200 bg-red-50 text-red-900'
-                                : 'border-amber-200 bg-amber-50 text-amber-900'
+                                ? 'border-alert bg-alert-soft text-ink'
+                                : 'border-warn bg-warn-soft text-ink'
                         "
                     >
                         {{ alerte.message }}
@@ -541,13 +579,13 @@ function classeVoyant(ok: boolean): string {
                 </ul>
                 <p
                     v-else
-                    class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900"
+                    class="rounded-tool bg-accent-soft text-ink border-l-[3px] border-accent p-3.5 text-[0.9375rem]"
                 >
                     Toutes les valeurs sont dans les repères de confort
                     courants.
                 </p>
 
-                <figure class="rounded-xl border border-stone-200 bg-white p-3">
+                <figure class="rounded-tool bg-surface p-3 sm:p-4">
                     <svg
                         :viewBox="viewBox"
                         class="h-auto w-full"
@@ -559,7 +597,7 @@ function classeVoyant(ok: boolean): string {
                             y1="0"
                             :x2="profil!.cadre.xMax"
                             y2="0"
-                            stroke="#78716c"
+                            class="stroke-field"
                             :stroke-width="tailleTexte / 6"
                         />
                         <rect
@@ -571,12 +609,11 @@ function classeVoyant(ok: boolean): string {
                             :y="-hauteur"
                             :width="profil!.bordTremie - profil!.cadre.xMin"
                             :height="hauteur - profil!.plafond"
-                            fill="#d6d3d1"
+                            class="fill-rule"
                         />
                         <polyline
                             :points="pointsMarches"
-                            fill="#fef3c7"
-                            stroke="#b45309"
+                            class="fill-accent-soft stroke-accent"
                             :stroke-width="tailleTexte / 5"
                             stroke-linejoin="round"
                         />
@@ -586,8 +623,10 @@ function classeVoyant(ok: boolean): string {
                             :y1="-profil!.echappee.yBas"
                             :x2="profil!.echappee.x"
                             :y2="-profil!.echappee.yHaut"
-                            :stroke="
-                                resultat.echappeeOk ? '#059669' : '#dc2626'
+                            :class="
+                                resultat.echappeeOk
+                                    ? 'stroke-ink'
+                                    : 'stroke-alert'
                             "
                             :stroke-width="tailleTexte / 6"
                             stroke-dasharray="4 3"
@@ -597,7 +636,7 @@ function classeVoyant(ok: boolean): string {
                             y1="0"
                             :x2="-tailleTexte * 1.2"
                             :y2="-hauteur"
-                            stroke="#44403c"
+                            class="stroke-muted"
                             :stroke-width="tailleTexte / 10"
                         />
                         <text
@@ -605,7 +644,7 @@ function classeVoyant(ok: boolean): string {
                             :y="-hauteur / 2"
                             :font-size="tailleTexte"
                             text-anchor="end"
-                            fill="#1c1917"
+                            class="fill-ink"
                         >
                             {{ formater(hauteur) }}
                         </text>
@@ -614,7 +653,7 @@ function classeVoyant(ok: boolean): string {
                             :y="tailleTexte * 1.4"
                             :font-size="tailleTexte"
                             text-anchor="middle"
-                            fill="#1c1917"
+                            class="fill-ink"
                         >
                             {{ formater(resultat.reculement, 0) }} cm
                         </text>
@@ -623,12 +662,12 @@ function classeVoyant(ok: boolean): string {
                             :y="-resultat.hauteurMarche - tailleTexte * 0.4"
                             :font-size="tailleTexte * 0.8"
                             text-anchor="middle"
-                            fill="#57534e"
+                            class="fill-muted"
                         >
                             g {{ formater(resultat.giron) }}
                         </text>
                     </svg>
-                    <figcaption class="mt-2 text-xs text-stone-500">
+                    <figcaption class="mt-2 text-sm text-muted">
                         Profil à l'échelle. Cotes en centimètres.
                     </figcaption>
                 </figure>
@@ -636,7 +675,7 @@ function classeVoyant(ok: boolean): string {
                 <div class="flex flex-wrap gap-2">
                     <button
                         type="button"
-                        class="rounded-lg bg-amber-700 px-4 py-2.5 font-semibold text-white hover:bg-amber-800 disabled:opacity-60"
+                        class="btn-primary min-h-12 disabled:cursor-wait disabled:opacity-60"
                         :disabled="pdfEnCours"
                         @click="telechargerPdf"
                     >
@@ -648,20 +687,20 @@ function classeVoyant(ok: boolean): string {
                     </button>
                     <button
                         type="button"
-                        class="rounded-lg border border-stone-300 bg-white px-4 py-2.5 font-semibold text-stone-800 hover:border-amber-700"
+                        class="btn-outline min-h-12"
                         @click="copierResultats"
                     >
                         Copier les résultats
                     </button>
                     <button
                         type="button"
-                        class="rounded-lg border border-stone-300 bg-white px-4 py-2.5 font-semibold text-stone-800 hover:border-amber-700"
+                        class="btn-outline min-h-12"
                         @click="copierLien"
                     >
                         Copier le lien
                     </button>
                 </div>
-                <p class="min-h-5 text-sm text-stone-600" role="status">
+                <p class="min-h-5 text-sm text-muted" role="status">
                     {{ messageAction }}
                 </p>
             </template>

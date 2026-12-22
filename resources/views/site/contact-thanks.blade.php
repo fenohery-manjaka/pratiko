@@ -1,7 +1,7 @@
 <x-layouts.site :seo="$seo">
-    <div class="mx-auto max-w-2xl px-4 py-12 text-center">
-        <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">Message envoyé, merci !</h1>
-        <p class="mt-3 text-stone-700">On te répond par e-mail sous quelques jours.</p>
-        <a href="{{ route('home') }}" class="mt-6 inline-flex rounded-lg bg-amber-700 px-5 py-3 font-semibold text-white hover:bg-amber-800">Retour à l'accueil</a>
-    </div>
+    <x-site.status-page label="Contact">
+        <h1 class="title-lg mt-2">Message envoyé, merci !</h1>
+        <p class="lead mt-4">On te répond par e-mail sous quelques jours.</p>
+        <a href="{{ route('home') }}" class="btn-primary mt-8">Retour à l'accueil</a>
+    </x-site.status-page>
 </x-layouts.site>

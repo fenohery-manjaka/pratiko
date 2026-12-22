@@ -1,10 +1,10 @@
 <x-layouts.site :seo="$seo">
-    <section class="mx-auto max-w-2xl px-4 py-12">
-        <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">Inscription confirmée, merci !</h1>
-        <p class="mt-4 text-lg text-stone-700">Tu recevras un e-mail à chaque nouveau guide ou nouveau calculateur. Chaque e-mail contient un lien pour te désinscrire en un clic.</p>
-        <p class="mt-8 flex flex-wrap gap-4">
-            <a href="{{ route('tools.index') }}" class="rounded-lg bg-amber-700 px-5 py-3 font-semibold text-white hover:bg-amber-800">Les calculateurs</a>
-            <a href="{{ route('blog.index') }}" class="rounded-lg border border-stone-300 px-5 py-3 font-semibold text-stone-800 hover:bg-white">Les guides</a>
+    <x-site.status-page label="Liste d'e-mails">
+        <h1 class="title-lg mt-2">Inscription confirmée, merci !</h1>
+        <p class="lead mt-4">Tu recevras un e-mail à chaque nouveau guide ou nouvel outil. Chaque e-mail contient un lien pour te désinscrire en un clic.</p>
+        <p class="mt-8 flex flex-wrap gap-3">
+            <a href="{{ route('tools.index') }}" class="btn-primary">Les outils</a>
+            <a href="{{ route('blog.index') }}" class="btn-outline">Les guides</a>
         </p>
-    </section>
+    </x-site.status-page>
 </x-layouts.site>

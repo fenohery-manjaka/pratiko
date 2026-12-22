@@ -17,8 +17,8 @@ class ToolController extends Controller
         return view('site.tools.index', [
             'tools' => Tool::query()->published()->orderBy('position')->orderBy('name')->get(),
             'seo' => new Seo(
-                title: 'Calculateurs gratuits pour ton chantier',
-                description: 'Tous les calculateurs gratuits du site : résultat immédiat, dessin et export PDF, sans inscription, pensés pour le téléphone.',
+                title: 'Outils gratuits, sans inscription',
+                description: 'Tous les outils gratuits de pratiko : un résultat immédiat, sans inscription, sur ton téléphone comme sur ton ordinateur.',
                 breadcrumbs: [
                     ['name' => 'Accueil', 'url' => route('home')],
                     ['name' => 'Outils', 'url' => route('tools.index')],

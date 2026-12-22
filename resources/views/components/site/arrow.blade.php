@@ -1,0 +1,1 @@
+<svg {{ $attributes->class('h-3 w-4 shrink-0 text-accent') }} viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M0 6h14M9.5 1.2 14.4 6l-4.9 4.8" stroke="currentColor" stroke-width="1.7" /></svg>

@@ -14,8 +14,8 @@ return [
 
     'settings' => [
         'site_name' => 'pratiko',
-        'site_tagline' => 'Calculs et conseils pour construire et rénover',
-        'site_description' => 'Outils gratuits et guides clairs pour calculer, mesurer et réussir tes travaux : escalier, marches, trémie et plus encore.',
+        'site_tagline' => 'Des outils et des guides pour régler un problème concret',
+        'site_description' => 'Des outils gratuits pour régler un problème concret en quelques minutes, des guides pour le comprendre et bientôt des formations.',
         'publisher_name' => 'MJ Stack',
         'contact_email' => env('MAIL_FROM_ADDRESS', 'contact@example.com'),
         'adsense_client' => null,
@@ -60,11 +60,27 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Accueil
+    |--------------------------------------------------------------------------
+    |
+    | « Je veux… » n'apparaît qu'à partir de ce nombre d'outils publiés : avec
+    | un seul outil, l'accueil ferait croire que le site ne parle que de lui.
+    |
+    */
+
+    'home_goals_min_tools' => 3,
+
+    'home_domain_links' => 4,
+
+    /*
+    |--------------------------------------------------------------------------
     | Composants d'outil
     |--------------------------------------------------------------------------
     |
-    | Liste fermée des calculateurs Vue qu'une page d'outil peut monter. Le CMS
+    | Liste fermée des outils Vue qu'une page d'outil peut monter. Le CMS
     | propose ces clés ; chaque entrée Vite n'est chargée que sur sa page.
+    | - goal : la phrase de l'outil dans « Je veux… » sur l'accueil ;
+    | - domain : le slug de la catégorie où l'accueil range l'outil.
     |
     */
 
@@ -72,6 +88,8 @@ return [
         'escalier' => [
             'label' => 'Calcul d\'escalier droit',
             'entry' => 'resources/js/tools/escalier/main.ts',
+            'goal' => 'Prévoir un escalier',
+            'domain' => 'maison',
         ],
     ],
 

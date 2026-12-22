@@ -1,19 +1,19 @@
 @props(['paginator'])
 
 @if ($paginator->hasPages())
-    <nav aria-label="Pagination" class="mt-10 flex items-center justify-between gap-4 text-sm font-semibold">
+    <nav aria-label="Pagination" class="mt-12 flex items-center justify-between gap-3 border-t border-rule pt-6">
         @if ($paginator->onFirstPage())
-            <span class="rounded-lg border border-stone-200 px-4 py-2.5 text-stone-400">← Plus récents</span>
+            <span aria-hidden="true" class="btn-outline cursor-default border-rule text-muted hover:border-rule">← Plus récents</span>
         @else
-            <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-stone-800 hover:border-amber-700">← Plus récents</a>
+            <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="btn-outline">← Plus récents</a>
         @endif
 
-        <span class="text-stone-600">Page {{ $paginator->currentPage() }} sur {{ $paginator->lastPage() }}</span>
+        <span class="text-center text-[0.9375rem] text-muted">Page {{ $paginator->currentPage() }} sur {{ $paginator->lastPage() }}</span>
 
         @if ($paginator->hasMorePages())
-            <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-stone-800 hover:border-amber-700">Plus anciens →</a>
+            <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="btn-outline">Plus anciens →</a>
         @else
-            <span class="rounded-lg border border-stone-200 px-4 py-2.5 text-stone-400">Plus anciens →</span>
+            <span aria-hidden="true" class="btn-outline cursor-default border-rule text-muted hover:border-rule">Plus anciens →</span>
         @endif
     </nav>
 @endif

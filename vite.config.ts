@@ -24,8 +24,14 @@ export default defineConfig({
                       ],
                       refresh: true,
                       fonts: [
+                          // Police de l'admin (Inertia) : @fonts('instrument-sans').
                           bunny('Instrument Sans', {
                               weights: [400, 500, 600],
+                          }),
+                          // Police des titres du site public : @fonts('figtree').
+                          bunny('Figtree', {
+                              weights: [600],
+                              subsets: ['latin'],
                           }),
                       ],
                   }),

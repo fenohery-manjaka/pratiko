@@ -29,17 +29,18 @@ class PageSeeder extends Seeder
                 'slug' => Page::SLUG_ABOUT,
                 'title' => 'À propos',
                 'seo_title' => 'À propos : qui fait ce site et comment',
-                'seo_description' => 'Qui écrit les guides et construit les calculateurs, pourquoi ce site existe et comment chaque contenu est préparé et vérifié.',
+                'seo_description' => 'Qui écrit les guides et construit les outils, pourquoi ce site existe et comment chaque contenu est préparé et vérifié.',
                 'body_html' => <<<'HTML'
-<p>Ce site rassemble des calculateurs gratuits et des guides pratiques pour celles et ceux qui construisent ou rénovent : particuliers qui se lancent, artisans qui veulent vérifier un chiffre vite, sur le chantier, depuis leur téléphone.</p>
+<p>pratiko est l'endroit où l'on règle un problème concret en quelques minutes : un outil gratuit pour le faire, un guide pour le comprendre et, bientôt, une formation pour aller plus loin.</p>
+<p>Le site couvre plusieurs domaines de la vie courante : l'argent et le travail d'abord, la maison, puis le numérique.</p>
 <h2>Qui est derrière le site</h2>
-<p>[Présente-toi ici : ton parcours, ton lien avec le bâtiment ou le bricolage, ce qui t'a donné envie de créer ces outils.] Le site est édité par MJ Stack, qui publie aussi des vidéos sur YouTube.</p>
+<p>[Présente-toi ici : ton parcours, ton métier, ce qui t'a donné envie de créer ces outils.] Le site est édité par MJ Stack, qui publie aussi des vidéos sur YouTube.</p>
 <h2>Pourquoi ce site</h2>
-<p>Une question précise (quelle hauteur de marche, combien de marches, quelle échappée) mérite une réponse précise, tout de suite, sans inscription. Chaque calculateur donne un résultat en moins d'une minute, avec un schéma et les repères de confort pour savoir si le résultat est bon.</p>
+<p>Une question précise (à quel prix vendre, quel tarif demander, combien de marches prévoir) mérite une réponse précise, tout de suite, sans inscription. Chaque outil donne un résultat en moins d'une minute, avec les repères pour savoir s'il est bon.</p>
 <h2>Comment les contenus sont faits</h2>
 <ul>
 <li>Les guides sont préparés avec l'aide d'un outil d'intelligence artificielle, puis relus, corrigés et complétés à la main : exemples calculés avec nos propres outils, captures, remarques tirées de l'expérience.</li>
-<li>Les chiffres et règles techniques citent leur source. Les normes varient selon le pays et le type de bâtiment : les repères donnés sont indicatifs et ne remplacent pas l'avis d'un professionnel.</li>
+<li>Les chiffres et règles techniques citent leur source. Les règles varient selon le pays et la situation : les repères donnés sont indicatifs et ne remplacent pas l'avis d'un professionnel.</li>
 <li>Chaque guide affiche sa date de mise à jour et il est relu au moins une fois par an.</li>
 </ul>
 <h2>Une erreur, une idée ?</h2>

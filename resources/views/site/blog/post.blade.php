@@ -1,25 +1,26 @@
 <x-layouts.site :seo="$seo">
     @if ($preview)
-        <div class="bg-amber-700 px-4 py-2 text-center text-sm font-semibold text-white">
+        <div class="border-b border-rule bg-warn-soft px-4 py-2.5 text-center text-[0.9375rem] font-semibold text-warn">
             Aperçu {{ $post->isPublished() ? 'de l\'article publié' : 'du brouillon' }} : cette page n'est pas indexée.
         </div>
     @endif
 
-    <article class="mx-auto max-w-3xl px-4 py-6">
+    <article class="site-reading pt-5 pb-20 sm:pt-10 sm:pb-24">
         <header>
-            <p class="text-sm font-semibold uppercase tracking-wide text-amber-800">
-                <a href="{{ $post->category->url() }}" class="hover:underline">{{ $post->category->name }}</a>
+            <p class="eyebrow">
+                <a href="{{ $post->category->url() }}" class="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">{{ $post->category->name }}</a>
             </p>
-            <h1 class="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-stone-900 sm:text-4xl">{{ $post->title }}</h1>
+            <h1 class="title-lg mt-1">{{ $post->title }}</h1>
             @if ($post->excerpt)
-                <p class="mt-3 text-lg text-stone-700">{{ $post->excerpt }}</p>
+                <p class="lead mt-4">{{ $post->excerpt }}</p>
             @endif
-            <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600">
+
+            <p class="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.9375rem] text-muted">
                 <span>Par
                     @if ($post->author->slug)
-                        <a href="{{ route('authors.show', $post->author) }}" class="font-semibold text-stone-800 hover:text-amber-800">{{ $post->author->name }}</a>
+                        <a href="{{ route('authors.show', $post->author) }}" class="link-accent">{{ $post->author->name }}</a>
                     @else
-                        <span class="font-semibold text-stone-800">{{ $post->author->name }}</span>
+                        <span class="font-semibold text-ink">{{ $post->author->name }}</span>
                     @endif
                 </span>
                 @if ($date = $post->contentDate())
@@ -28,6 +29,10 @@
                 @endif
                 <span aria-hidden="true">·</span>
                 <span>{{ $post->reading_time }} min de lecture</span>
+                @if ($tool)
+                    <span aria-hidden="true">·</span>
+                    <span>Outil : <a href="{{ route('tools.show', $tool) }}" class="link-accent">{{ $tool->name }}</a></span>
+                @endif
             </p>
         </header>
 
@@ -35,14 +40,14 @@
             <img src="{{ $post->cover->url() }}" alt="{{ $post->cover->alt }}"
                  width="{{ $post->cover->width }}" height="{{ $post->cover->height }}"
                  fetchpriority="high" decoding="async"
-                 class="mt-6 h-auto w-full rounded-xl">
+                 class="mt-8 h-auto w-full rounded-panel">
         @endif
 
         @unless ($preview)
             <x-site.ad-slot name="post_intro" />
         @endunless
 
-        <div class="prose-site mt-8">
+        <div class="prose-site mt-8 border-t border-rule pt-8">
             {!! $firstPart !!}
         </div>
 
@@ -69,16 +74,16 @@
         @endunless
 
         @include('site.partials.newsletter', ['source' => 'article'])
-
-        @if ($related->isNotEmpty())
-            <section class="mt-12" aria-labelledby="articles-proches">
-                <h2 id="articles-proches" class="text-2xl font-bold tracking-tight text-stone-900">Dans la même catégorie</h2>
-                <ul class="mt-4 grid gap-4 sm:grid-cols-3">
-                    @foreach ($related as $relatedPost)
-                        <li data-related-post><x-site.post-card :post="$relatedPost" /></li>
-                    @endforeach
-                </ul>
-            </section>
-        @endif
     </article>
+
+    @if ($related->isNotEmpty())
+        <section class="site-container pb-20 sm:pb-28" aria-labelledby="articles-proches">
+            <x-site.section-title id="articles-proches">Dans la même catégorie</x-site.section-title>
+            <ul class="mt-7 grid gap-x-10 gap-y-10 sm:grid-cols-3">
+                @foreach ($related as $relatedPost)
+                    <li data-related-post><x-site.post-card :post="$relatedPost" /></li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
 </x-layouts.site>
