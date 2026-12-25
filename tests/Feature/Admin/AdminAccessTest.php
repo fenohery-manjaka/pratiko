@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Category;
+use App\Models\Challenge;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Tool;
@@ -44,6 +45,7 @@ test('l\'administrateur ouvre chaque écran du CMS', function (string $routeName
         'post' => Post::factory()->create(),
         'category' => Category::factory()->create(),
         'tool' => Tool::factory()->create(),
+        'challenge' => Challenge::factory()->create(),
         'page' => Page::factory()->create(),
         'user' => $admin,
         default => null,
@@ -57,5 +59,6 @@ test('l\'administrateur ouvre chaque écran du CMS', function (string $routeName
     ['admin.tools.index', null], ['admin.tools.create', null], ['admin.tools.edit', 'tool'],
     ['admin.pages.index', null], ['admin.pages.edit', 'page'],
     ['admin.users.index', null], ['admin.users.create', null], ['admin.users.edit', 'user'],
+    ['admin.challenges.index', null], ['admin.challenges.create', null], ['admin.challenges.edit', 'challenge'], ['admin.suggestions.index', null],
     ['admin.redirects.index', null], ['admin.subscribers.index', null], ['admin.messages.index', null], ['admin.settings.edit', null],
 ]);

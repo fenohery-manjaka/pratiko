@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\Tool;
 use App\Services\SiteSettings;
+use App\Services\ToolSuggestions;
 use App\Support\Seo;
 use App\Support\ToolSchema;
 use Illuminate\Contracts\View\View;
@@ -27,7 +28,7 @@ class ToolController extends Controller
         ]);
     }
 
-    public function show(Tool $tool, SiteSettings $settings): View
+    public function show(Tool $tool, SiteSettings $settings, ToolSuggestions $suggestions): View
     {
         abort_unless($tool->isPublished(), 404);
 
@@ -46,6 +47,7 @@ class ToolController extends Controller
                 ],
                 schemas: ToolSchema::for($tool),
             ),
+            'suggestions' => $suggestions->forTool($tool),
             'siteName' => $settings->get('site_name'),
             'relatedPosts' => Post::query()->published()->where('tool_id', $tool->id)->with('category')->latest('published_at')->limit(5)->get(),
         ]);

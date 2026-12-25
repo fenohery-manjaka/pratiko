@@ -56,7 +56,7 @@ return [
 
     'page_cache_query_keys' => ['page'],
 
-    'page_cache_ignored_query_keys' => ['h', 'l', 'w', 'mh', 'e', 'tl', 'tf', 'rh'],
+    'page_cache_ignored_query_keys' => ['h', 'l', 'w', 'mh', 'e', 'tl', 'tf', 'rh', 'defi'],
 
     /*
     |--------------------------------------------------------------------------
@@ -80,7 +80,9 @@ return [
     | Liste fermée des outils Vue qu'une page d'outil peut monter. Le CMS
     | propose ces clés ; chaque entrée Vite n'est chargée que sur sa page.
     | - goal : la phrase de l'outil dans « Je veux… » sur l'accueil ;
-    | - domain : le slug de la catégorie où l'accueil range l'outil.
+    | - domain : le slug de la catégorie où l'accueil range l'outil ;
+    | - own_suggestions : l'outil affiche lui-même l'étape suivante, au bon
+    |   moment ; sinon elle est placée sous l'outil.
     |
     */
 
@@ -90,6 +92,13 @@ return [
             'entry' => 'resources/js/tools/escalier/main.ts',
             'goal' => 'Prévoir un escalier',
             'domain' => 'maison',
+        ],
+        'defis' => [
+            'label' => 'Jeu de défis sur le code de l\'IA',
+            'entry' => 'resources/js/tools/defis/main.ts',
+            'goal' => 'Garder la main sur le code de l\'IA',
+            'domain' => 'numerique',
+            'own_suggestions' => true,
         ],
     ],
 

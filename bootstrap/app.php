@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\CachePublicPage;
 use App\Http\Middleware\EnsureAdminHasTwoFactor;
+use App\Http\Middleware\EnsureMember;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\NoIndex;
@@ -29,6 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'page.cache' => CachePublicPage::class,
             'admin.2fa' => EnsureAdminHasTwoFactor::class,
             'noindex' => NoIndex::class,
+            'member' => EnsureMember::class,
         ]);
 
         $middleware->web(append: [

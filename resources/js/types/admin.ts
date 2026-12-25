@@ -20,3 +20,18 @@ export type Paginated<T> = {
     prev_page_url: string | null;
     next_page_url: string | null;
 };
+
+/** Ligne de la liste des défis (Admin\ChallengeController::row). */
+export type ChallengeRow = {
+    id: number;
+    title: string;
+    slug: string;
+    type: string;
+    technology: string;
+    mechanism: string;
+    level: string;
+    isPublished: boolean;
+    played: number;
+    successRate: number | null;
+    openReports: number;
+};

@@ -7,6 +7,7 @@ use App\Enums\PostStatus;
 use App\Enums\PostType;
 use App\Enums\Role;
 use App\Models\Category;
+use App\Models\Challenge;
 use App\Models\Tool;
 
 /**
@@ -31,6 +32,19 @@ final class Options
     {
         return array_values(Tool::query()->orderBy('position')->orderBy('name')->get(['id', 'name'])
             ->map(fn (Tool $tool): array => ['value' => $tool->id, 'label' => $tool->name])
+            ->all());
+    }
+
+    /**
+     * Technos ou mécanismes déjà présents dans les défis : la liste suit les fiches.
+     *
+     * @param  'technology'|'mechanism'  $column
+     * @return list<array{value: string, label: string}>
+     */
+    public static function challengeValues(string $column): array
+    {
+        return array_values(Challenge::query()->distinct()->orderBy($column)->pluck($column)
+            ->map(fn (string $value): array => ['value' => $value, 'label' => $value])
             ->all());
     }
 

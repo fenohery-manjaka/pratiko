@@ -43,6 +43,8 @@ cd /var/www/pratiko
 bash deploy/deploy.sh                       # dépendances, build, migrations, caches
 php artisan db:seed --class=PageSeeder      # pages fixes (textes à relire)
 php artisan db:seed --class=ToolSeeder      # calculateur d'escalier, en brouillon
+php artisan db:seed --class=ChallengeGameSeeder   # page du jeu de défis, en brouillon
+php artisan pratiko:import-challenges       # les défis, en brouillon
 php artisan pratiko:create-admin ton@adresse.fr --name="Fenohery"
 ```
 

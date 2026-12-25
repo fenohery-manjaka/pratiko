@@ -89,6 +89,14 @@ class Tool extends Model
     }
 
     /**
+     * Vrai si l'outil affiche lui-même l'étape suivante.
+     */
+    public function showsOwnSuggestions(): bool
+    {
+        return (bool) config("pratiko.tool_components.{$this->component_key}.own_suggestions", false);
+    }
+
+    /**
      * Guide publié le plus récent qui renvoie vers cet outil.
      *
      * @return HasOne<Post, $this>

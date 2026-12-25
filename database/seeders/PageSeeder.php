@@ -72,10 +72,19 @@ HTML,
 <p>Cette page explique quelles données ce site collecte, pourquoi, combien de temps elles sont gardées et comment exercer tes droits.</p>
 <h2>Les calculateurs</h2>
 <p>Les valeurs que tu saisis dans un calculateur restent dans ton navigateur : elles ne sont pas envoyées au serveur. Le site compte seulement le nombre de calculs lancés par jour, sans aucune donnée personnelle.</p>
+<h2>Le jeu de défis</h2>
+<p>Sans compte, ta progression reste dans ton navigateur. Le site compte seulement, pour chaque défi, le nombre de réussites et d'échecs du jour, sans savoir qui a répondu. Si tu signales un défi, seuls le motif et ton message sont gardés, sans ton nom ni ton adresse : n'y écris rien de personnel.</p>
+<h2>Le compte (facultatif)</h2>
+<p>Tous les outils gratuits marchent sans compte. Si tu en crées un, le site garde ton adresse e-mail, la date de ta dernière visite et ce que les outils enregistrent pour toi, par exemple ta progression dans le jeu. L'adresse sert uniquement à t'envoyer un lien de connexion, par notre prestataire Brevo. Créer un compte ne t'inscrit pas à la liste d'e-mails, sauf si tu coches la case.</p>
+<p>Dans « Mon espace », tu peux télécharger tes données et supprimer ton compte ; tout est alors effacé aussitôt, y compris ton inscription à la liste d'e-mails si tu laisses la case cochée. Une adresse jamais confirmée est effacée au bout de 7 jours, un compte sans visite au bout de 2 ans.</p>
+<h2>Les suggestions</h2>
+<p>Après un résultat, le site peut proposer un autre outil ou un guide. Le choix ne dépend que de l'outil utilisé et, dans le jeu, de ce que tu viens de rater. Seul le nombre total de clics est compté.</p>
 <h2>Le formulaire de contact</h2>
 <p>Ton nom, ton adresse e-mail et ton message servent uniquement à te répondre. Ils sont effacés automatiquement au bout de 12 mois.</p>
 <h2>La liste d'e-mails</h2>
 <p>Si tu t'inscris, ton adresse e-mail sert uniquement à t'envoyer les nouveautés du site. L'inscription est confirmée par un e-mail (double confirmation). Chaque e-mail contient un lien de désinscription en un clic ; ton adresse est alors retirée des envois. Les e-mails sont envoyés par un prestataire spécialisé, Brevo (Sendinblue SAS, France).</p>
+<h2>Cookies nécessaires</h2>
+<p>Le site dépose deux cookies techniques qui protègent les formulaires, et un troisième si tu te connectes, pour rester connecté. Ils ne servent ni à la publicité ni à te suivre.</p>
 <h2>Mesure d'audience</h2>
 <p>Le site mesure sa fréquentation avec un outil qui ne dépose aucun cookie et ne collecte aucune donnée permettant de t'identifier.</p>
 <h2 id="cookies">Publicité et cookies</h2>

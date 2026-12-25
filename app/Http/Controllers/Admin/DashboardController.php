@@ -15,7 +15,7 @@ class DashboardController extends Controller
 {
     public function __invoke(Request $request): Response
     {
-        $user = $request->user();
+        $user = $request->user('web');
         $posts = Post::query()->when(! $user->isAdmin(), fn ($query) => $query->where('author_id', $user->id));
 
         return Inertia::render('admin/Dashboard', [

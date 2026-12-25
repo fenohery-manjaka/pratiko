@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             PageSeeder::class,
             ToolSeeder::class,
+            ChallengeGameSeeder::class,
             LocalAdminSeeder::class,
         ]);
     }

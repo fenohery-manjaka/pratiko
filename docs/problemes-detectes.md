@@ -56,3 +56,17 @@ Classement : P0 (bloquant, à traiter tout de suite) à P3 (à garder en tête).
   n'est pas touché.
 - **Correction proposée** : « François Blondel comptait un pas de 24 pouces,
   environ 65 cm. Aujourd'hui, on vise plutôt 60 à 64 cm. », avec le lien.
+
+## 2026-12-25 · P3 · Double envoi du formulaire d'inscription aux e-mails
+
+- **Où** : `app/Services/NewsletterSubscriptions.php`, `subscribe()`.
+- **Constat** : `firstOrNew` puis `save`. Deux envois simultanés d'une adresse neuve
+  se heurtent à l'unicité, et le second affiche une erreur 500.
+- **Correction proposée** : `firstOrCreate`, comme dans `MemberLogin::sendLink()`.
+
+## 2026-12-25 · P3 · Délai des inscriptions non confirmées absent de la Confidentialité
+
+- **Où** : `database/seeders/PageSeeder.php`, section « La liste d'e-mails ».
+- **Constat** : une inscription jamais confirmée est effacée au bout de 30 jours
+  (`Subscriber::UNCONFIRMED_RETENTION_DAYS`), mais la page ne le dit pas.
+- **Correction proposée** : ajouter la phrase dans la page.

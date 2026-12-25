@@ -14,7 +14,7 @@ class EnsureAdminHasTwoFactor
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $user = $request->user();
+        $user = $request->user('web');
 
         if ($user !== null && $user->isAdmin() && ! $user->hasTwoFactorEnabled()) {
             Toast::warning('Active la double authentification pour ouvrir l\'administration.');

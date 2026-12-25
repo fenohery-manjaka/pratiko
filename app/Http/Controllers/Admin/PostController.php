@@ -25,7 +25,7 @@ class PostController extends Controller
     public function index(Request $request): Response
     {
         Gate::authorize('viewAny', Post::class);
-        $user = $request->user();
+        $user = $request->user('web');
         $filters = $request->validate([
             'status' => ['nullable', 'in:draft,published'],
             'category' => ['nullable', 'integer'],
@@ -76,7 +76,7 @@ class PostController extends Controller
 
     public function store(PostRequest $request, PostPublisher $publisher): RedirectResponse
     {
-        $post = $publisher->save(new Post, $request->validated(), $request->user());
+        $post = $publisher->save(new Post, $request->validated(), $request->user('web'));
 
         Toast::success('Article enregistré.');
 
@@ -92,7 +92,7 @@ class PostController extends Controller
 
     public function update(PostRequest $request, Post $post, PostPublisher $publisher): RedirectResponse
     {
-        $publisher->save($post, $request->validated(), $request->user());
+        $publisher->save($post, $request->validated(), $request->user('web'));
 
         Toast::success('Article enregistré.');
 

@@ -2,6 +2,9 @@
     @if ($entry = $tool->viteEntry())
         <x-slot:head>
             @vite($entry)
+            @if ($suggestions !== [] && ! $tool->showsOwnSuggestions())
+                @vite('resources/js/tools/partage/suggestion-page.ts')
+            @endif
         </x-slot:head>
     @endif
 
@@ -19,11 +22,22 @@
             data-usage-url="{{ route('tools.usage', $tool) }}"
             data-csrf-token="{{ csrf_token() }}"
             data-site-name="{{ $siteName }}"
+            data-save-url="{{ route('members.data.show', $tool) }}"
+            data-login-url="{{ route('members.login', ['outil' => $tool->slug]) }}"
+            @if ($tool->showsOwnSuggestions()) data-suggestions="{{ json_encode($suggestions, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}" @endif
         >
             <noscript>
                 <p class="rounded-panel bg-warn-soft p-4 text-ink">Cet outil a besoin de JavaScript. Active-le dans ton navigateur pour l'utiliser ; le guide ci-dessous reste lisible.</p>
             </noscript>
         </div>
+
+        @if (! $tool->showsOwnSuggestions())
+            @foreach (array_values(array_filter($suggestions, fn (array $suggestion): bool => $suggestion['mecanisme'] === null)) as $suggestion)
+                <div class="mt-7 empty:hidden">
+                    <x-site.suggestion :id="$suggestion['id']" :phrase="$suggestion['phrase']" :url="$suggestion['url']" :click-url="$suggestion['clicUrl']" :hidden="! $loop->first" />
+                </div>
+            @endforeach
+        @endif
 
         <x-site.ad-slot name="tool_below" />
 

@@ -27,7 +27,7 @@ class MediaController extends Controller
 
     public function store(MediaStoreRequest $request, MediaLibrary $library): RedirectResponse
     {
-        $media = $library->store($request->file('file'), $request->string('alt')->toString(), $request->user());
+        $media = $library->store($request->file('file'), $request->string('alt')->toString(), $request->user('web'));
 
         Toast::success('Image ajoutée.');
         Inertia::flash('uploadedMediaId', $media->id);

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ChallengeController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Admin\PostIdeaController;
 use App\Http\Controllers\Admin\RedirectController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\SubscriberController;
+use App\Http\Controllers\Admin\SuggestionController;
 use App\Http\Controllers\Admin\ToolController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +47,15 @@ Route::middleware(['auth', 'verified', 'admin.2fa', 'noindex'])
 
             Route::resource('outils', ToolController::class)->except('show')
                 ->parameters(['outils' => 'tool'])->names('tools');
+
+            Route::post('defis/import', [ChallengeController::class, 'import'])->name('challenges.import');
+            Route::post('defis/publication', [ChallengeController::class, 'publish'])->name('challenges.publish');
+            Route::patch('defis/signalements/{report}', [ChallengeController::class, 'handleReport'])->name('challenges.reports.update');
+            Route::get('defis/{challenge}/apercu', [ChallengeController::class, 'preview'])->name('challenges.preview');
+            Route::resource('defis', ChallengeController::class)->except('show')
+                ->parameters(['defis' => 'challenge'])->names('challenges');
+
+            Route::resource('suggestions', SuggestionController::class)->only(['index', 'store', 'update', 'destroy']);
 
             Route::resource('pages', PageController::class)->only(['index', 'edit', 'update']);
 

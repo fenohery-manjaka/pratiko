@@ -2,12 +2,14 @@
 
 use App\Http\Controllers\Site\AuthorController;
 use App\Http\Controllers\Site\BlogController;
+use App\Http\Controllers\Site\ChallengeController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\FeedController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\NewsletterController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\SeoFilesController;
+use App\Http\Controllers\Site\SuggestionClickController;
 use App\Http\Controllers\Site\ToolController;
 use App\Http\Controllers\Site\ToolUsageController;
 use App\Models\Page;
@@ -41,6 +43,16 @@ Route::middleware('page.cache')->group(function () {
 
 Route::post('/outils/{tool:slug}/calcul', ToolUsageController::class)->middleware('throttle:tool-usage')->name('tools.usage');
 
+// Données du jeu de défis (JSON), lues par son composant Vue.
+Route::prefix('jeu/defis')->name('challenges.')->middleware('noindex')->group(function () {
+    Route::get('/', [ChallengeController::class, 'index'])->name('index');
+    Route::get('/{challenge:slug}', [ChallengeController::class, 'show'])->name('show');
+    Route::post('/{challenge:slug}/reponse', [ChallengeController::class, 'answer'])->middleware('throttle:challenge-answers')->name('answer');
+    Route::post('/{challenge:slug}/signalement', [ChallengeController::class, 'report'])->middleware('throttle:challenge-reports')->name('report');
+});
+
+Route::post('/suggestions/{suggestion}/clic', SuggestionClickController::class)->middleware('throttle:suggestion-clicks')->name('suggestions.click');
+
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact')->name('contact.store');
 Route::get('/contact/merci', [ContactController::class, 'thanks'])->name('contact.thanks');
 
@@ -60,6 +72,8 @@ Route::get('/robots.txt', [SeoFilesController::class, 'robots'])->name('robots')
 | Espace connecté
 |--------------------------------------------------------------------------
 */
+
+require __DIR__.'/members.php';
 
 require __DIR__.'/admin.php';
 

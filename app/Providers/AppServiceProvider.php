@@ -7,6 +7,7 @@ use App\Services\SiteSettings;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -51,6 +52,16 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('newsletter', fn (Request $request): Limit => Limit::perHour(5)->by($request->ip()));
         RateLimiter::for('newsletter-links', fn (Request $request): Limit => Limit::perMinute(20)->by($request->ip()));
         RateLimiter::for('tool-usage', fn (Request $request): Limit => Limit::perHour(30)->by($request->ip()));
+        RateLimiter::for('challenge-answers', fn (Request $request): Limit => Limit::perHour(300)->by($request->ip()));
+        RateLimiter::for('challenge-reports', fn (Request $request): Limit => Limit::perHour(10)->by($request->ip()));
+        RateLimiter::for('suggestion-clicks', fn (Request $request): Limit => Limit::perHour(60)->by($request->ip()));
+        RateLimiter::for('member-login', fn (Request $request): array => [
+            Limit::perHour(10)->by($request->ip()),
+            // Une même boîte n'est pas inondée, même depuis plusieurs adresses.
+            Limit::perHour(5)->by('email:'.mb_strtolower(trim($request->string('email')->toString()))),
+        ]);
+        RateLimiter::for('member-links', fn (Request $request): Limit => Limit::perMinute(20)->by($request->ip()));
+        RateLimiter::for('member-data', fn (Request $request): Limit => Limit::perMinute(60)->by('member:'.Auth::guard('members')->id()));
     }
 
     /**

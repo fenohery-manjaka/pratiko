@@ -4,6 +4,8 @@ Dec 14, 2026 · @Fenoherym
 
 **Corrigé le 22 décembre 2026 :** pratiko couvre plusieurs domaines. Le chantier n'est pas le thème du site ; le calcul d'escalier est un outil parmi d'autres.
 
+**Complété le 25 décembre 2026 :** le jeu « Reste le boss de ton code », le compte membre unique, « Mon espace » et les suggestions entrent en V1 (section Défis, comptes et suggestions). Les trois outils de la V1 sont l'escalier, le jeu et le prix de vente ; le tarif de freelance passe après le lancement.
+
 ## Résumé et principes
 
 **pratiko, c'est l'endroit où on règle un problème concret en quelques minutes : un outil gratuit pour le faire, un guide pour le comprendre, une formation pour aller plus loin.**
@@ -25,11 +27,13 @@ pratiko est une plateforme de contenus, pas un simple site d’outils. Une même
 | Module | Rôle | En V1 | Plus tard |
 | --- | --- | --- | --- |
 | Blog | Articles qui répondent aux questions de chaque domaine et renvoient vers les outils | Articles, catégories, auteur, articles liés | Guides piliers, séries, mise à jour datée, commentaires |
-| Outils | Outils gratuits (calculer, créer, convertir) qui attirent les visiteurs depuis Google | 3 outils : prix de vente et marge, tarif de freelance, calcul d’escalier | 1 outil par mois, versions avancées payantes |
+| Outils | Outils gratuits (calculer, créer, convertir) qui attirent les visiteurs depuis Google | 3 outils : calcul d’escalier, jeu de défis, prix de vente et marge | 1 outil par mois, versions avancées payantes |
+| Défis | Jeu où un développeur garde la main sur le code écrit par l'IA | 40 défis, 10 types, PHP/Laravel, JavaScript/Vue et SQL | D'autres technos, un article par mécanisme |
+| Suggestions | Proposer l'étape suivante juste après un résultat | Réglées à la main dans le CMS | Selon les clics mesurés |
 | Domaines et catégories | Pages qui regroupent articles et outils d’un même sujet | Catégories du blog avec texte d’introduction | Pages domaine qui mêlent outils, articles et formations |
 | Médias | Images, schémas, captures, PDF | Médiathèque avec texte alternatif et WebP | Vidéos (YouTube MJ Stack), fichiers téléchargeables |
 | SEO | Balises, sitemap, données structurées, redirections | Complet dès la V1 | Suivi des positions, audit automatique des pages |
-| Comptes et rôles | Accès au CMS | Administrateur (rôle rédacteur prévu) | Rédacteurs invités, comptes visiteurs |
+| Comptes et rôles | Accès au CMS et, à part, espace des visiteurs | Administrateur (rôle rédacteur prévu) ; compte membre unique et facultatif, séparé du CMS | Rédacteurs invités |
 | Liste d’e-mails | Garder le contact avec les visiteurs | Formulaire d’inscription simple | Guide offert, envois réguliers, séquences |
 | Formations | Mini-formations gratuites puis payantes | Non | Cours, leçons, progression, paiement |
 | Monétisation | Revenus du site | AdSense et bannière de consentement | Affiliation, formations, offre payante |
@@ -109,9 +113,10 @@ La V1 compte une douzaine de types de pages publiques, toutes en Blade, plus l'a
 | Page domaine | `/theme/{slug}` | Outils, articles et formations d'un même sujet | V2 |
 | Recherche | `/recherche` | Recherche dans les articles et outils | V2 |
 | Formations | `/formations`, `/formations/{slug}`, `/formations/{slug}/{lecon}` | Catalogue, page de formation, leçons | V3 |
-| Espace membre | `/compte` | Progression, achats, calculs sauvegardés | V3 |
+| Jeu de défis | `/outils/defis-code-ia` | Une page d'outil comme les autres : série de 5, défi du jour, entraînement au choix, progression | V1 |
+| Espace membre (« Mon espace ») | `/compte` | Reprendre où on en était, outils déjà utilisés, une suggestion, export et suppression du compte | V1 ; achats en V3 |
 
-**Navigation :** en-tête avec Outils, Blog, À propos ; pied de page avec Contact, Mentions légales, Confidentialité et le lien « Gérer mes cookies ». Un fil d'Ariane s'affiche sur les pages d'outil, de catégorie et d'article.
+**Navigation :** en-tête avec Outils, Blog, Mon espace, À propos ; pied de page avec Contact, Mentions légales, Confidentialité et le lien « Gérer mes cookies ». Un fil d'Ariane s'affiche sur les pages d'outil, de catégorie et d'article.
 
 ## Blog et contenus
 
@@ -206,7 +211,7 @@ Le CMS gère tous les contenus de la plateforme, pas seulement les outils. La V1
 | Administrateur | Tout : contenus, médias, outils, abonnés, redirections, réglages, utilisateurs | V1 (toi) |
 | Rédacteur | Créer et modifier ses brouillons, envoyer en relecture, sans publier | Prévu en V1 dans le code, utilisé en V2 |
 | Formateur | Créer des formations et des leçons | V3 |
-| Membre (visiteur inscrit) | Suivre ses formations, retrouver ses achats et calculs | V3, hors CMS |
+| Membre (visiteur inscrit) | Retrouver sa progression, puis ses achats et ses formations | V1, hors CMS : table et connexion séparées ; achats et formations en V3 |
 
 Connexion par e-mail et mot de passe (Laravel Breeze ou Fortify), double authentification pour l'administrateur, limite de tentatives. Droits gérés par des Policies Laravel, pour ajouter un rôle sans réécrire les écrans.
 
@@ -219,6 +224,8 @@ Connexion par e-mail et mot de passe (Laravel Breeze ou Fortify), double authent
 | Idées d'articles | Liste simple : question, mot-clé, outil lié, statut | Import depuis Search Console (V2) |
 | Catégories | Nom, slug, introduction, SEO, ordre | Pages domaine qui regroupent catégories et outils (V2) |
 | Pages d'outil | Introduction, mode d'emploi, FAQ, SEO, composant Vue choisi dans une liste | Paramètres par défaut réglables, version payante (V3) |
+| Défis | Liste, filtres, taux de réussite, signalements, publication groupée, import de fiches, éditeur avec modèle par type, aperçu jouable | Statistiques par mécanisme (V2) |
+| Suggestions | Pour chaque outil : l'outil ou l'article suivant, la phrase affichée, les clics | |
 | Pages fixes | À propos, Mentions légales, Confidentialité | Pages d’atterrissage libres (V2) |
 | Auteurs | Nom, photo, biographie, liens | Plusieurs auteurs (V2) |
 | Médiathèque | Envoi, texte alternatif obligatoire, WebP automatique | Dossiers, vidéos, fichiers téléchargeables (V2) |
@@ -248,6 +255,12 @@ Connexion par e-mail et mot de passe (Laravel Breeze ou Fortify), double authent
 | `contact_messages` | id, name, email, message, handled\_at |
 | `settings` | key, value (JSON) |
 | `tool_usages` | id, tool\_id, day, count (compteur par jour, sans donnée personnelle) |
+| `tool_suggestions` | id, tool\_id, mechanism, phrase, target\_tool\_id ou target\_post\_id, is\_active, position, clicks |
+| `challenges` | id, slug, title, type, technology, technology\_version, mechanism, level, source (la fiche), payload (JSON lu par le jeu), is\_published |
+| `challenge_results` | id, challenge\_id, day, passed, failed (sans donnée personnelle) |
+| `challenge_reports` | id, challenge\_id, reason, message, handled\_at |
+| `members` | id, email, login\_token\_hash, confirmed\_at, last\_seen\_at, dismissed\_suggestions |
+| `member_tool_data` | id, member\_id, tool\_id, revision, data (JSON), summary, last\_used\_at |
 
 **Tables prévues plus tard :** `post_revisions` et `scheduled_at` (V2), `themes` (V2), `courses`, `lessons`, `enrollments`, `orders`, `products` (V3). Le champ `type` des articles et la table `subscribers` existent dès la V1 pour ne pas migrer de données ensuite.
 
@@ -261,17 +274,17 @@ Un domaine regroupe des outils, des guides et, plus tard, des formations. En ajo
 | --- | --- | --- |
 | Argent et travail | Prix de vente, marge, tarif de freelance, puis facture, devis et budget | V1, domaine principal |
 | Maison | L'escalier, puis d'autres outils selon la demande | V1, un outil et trois guides |
-| Numérique | Images, PDF, mots de passe | Après la demande AdSense |
+| Numérique | Le jeu de défis, puis images, PDF, mots de passe | V1 pour le jeu, le reste après la demande AdSense |
 
 **Outils de la V1**
 
 | Outil | Ce qu'il fait | État |
 | --- | --- | --- |
 | Prix de vente et marge | À partir des coûts et de la marge voulue, donne le prix de vente, la marge et le taux de marque ; marche aussi à l'envers | À construire |
-| Tarif de freelance | À partir du revenu voulu, des charges et des jours réellement vendus, donne le tarif à la journée et à l'heure | À construire |
 | Calcul d'escalier droit | Voir plus bas | Fait |
+| Reste le boss de ton code | Jeu de défis sur le code écrit par une IA, voir plus bas | Fait, défis à relire et publier |
 
-**Outils suivants (V1.x) :** facture et devis en PDF, budget du mois, compression d'images. La facture vient après, car les mentions obligatoires changent selon le pays.
+**Outils suivants (V1.x) :** tarif de freelance (à partir du revenu voulu, des charges et des jours réellement vendus, le tarif à la journée et à l'heure), facture et devis en PDF, budget du mois, compression d'images. La facture vient après, car les mentions obligatoires changent selon le pays.
 
 Les taux de TVA, de charges et d'impôts ne sont jamais imposés par l'outil : le visiteur les saisit, car ils dépendent de son pays et de son statut.
 
@@ -315,12 +328,91 @@ Les taux de TVA, de charges et d'impôts ne sont jamais imposés par l'outil : l
 
 - La logique de calcul est un module JavaScript pur, couvert par des tests (Vitest) avec au moins 10 cas vérifiés à la main.
 - Le composant pèse moins de 60 Ko compressé, PDF compris (jsPDF chargé seulement au clic).
-- Aucun envoi au serveur, sauf un compteur anonyme « calcul lancé », une fois par visite.
+- Aucun envoi au serveur, sauf un compteur anonyme « calcul lancé », une fois par visite. Deux exceptions : le résultat anonyme d'un défi, et la sauvegarde demandée par un membre connecté.
 - Un emplacement publicitaire au plus dans la zone de l'outil, jamais entre un champ et son résultat.
 
 **Texte de la page en Blade, pour chaque outil (environ 800 à 1 200 mots) :** à quoi sert l'outil, comment trouver les valeurs à saisir, la règle de calcul expliquée simplement, un exemple chiffré avec capture, 5 à 8 questions fréquentes, liens vers les articles liés.
 
 Les repères de confort (hauteur de marche 16 à 18 cm, giron 25 à 32 cm, échappée 190 cm au moins) sont des repères courants. Les textes réglementaires varient selon le pays et le type de bâtiment, et la page doit le dire.
+
+## Défis, comptes et suggestions
+
+Le jeu amène des visiteurs qui reviennent, le compte garde leur progression, les suggestions les mènent vers l'étape suivante.
+
+### Le jeu : « Reste le boss de ton code »
+
+**Le problème :** un développeur qui laisse l'IA coder finit par valider sans comprendre. **Le but :** qu'il reste celui qui décide.
+
+**Quatre réflexes, dix types de défis**
+
+| Réflexe | Types |
+| --- | --- |
+| Comprendre | Prédire le résultat ; remettre dans l'ordre |
+| Repérer | Valider ou refuser ; trouver la ligne ; enquêter ; relire une modification |
+| Corriger | Choisir la correction ; compléter le code |
+| Piloter l'IA | Choisir le test ; cadrer la demande |
+
+**Une partie :** une série de 5 défis de types mélangés, ou le défi du jour, ou un entraînement choisi (réflexe, type, techno, mécanisme, difficulté). Un mécanisme raté revient après 1, 3, 7 et 21 jours, avec un autre défi si possible. La série commence par le réflexe le plus faible. Chaque défi se partage par un lien. Dans « valider ou refuser », la moitié des codes sont justes.
+
+**Un seul moteur :** une fiche est une suite d'étapes, et chaque étape emploie un des trois gestes : `choisir`, `lignes`, `ordonner`.
+
+| Ajouter… | Demande |
+| --- | --- |
+| Un défi, une techno, un mécanisme | Une fiche, rien d'autre |
+| Un type de défi | Une ligne dans `config/challenges.php` |
+| Un nouveau geste | Une classe PHP et un composant Vue |
+
+**Contenu**
+
+- Départ avec 40 défis, 4 par type, en PHP/Laravel, JavaScript/Vue et SQL.
+- Une techno à la fois ensuite, avec au moins 10 défis solides.
+- On part des mécanismes, qui vieillissent peu (droits, NULL, accès simultanés, attente asynchrone, cache).
+- Blog : un article par mécanisme, jamais un par défi.
+
+**Mise à jour**
+
+1. Claude écrit les fiches dans `documentation/defis/`, avec le code fautif et le code corrigé.
+2. `documentation/defis/preuves/prouver.mjs` exécute le code sorti des fiches et refuse une fiche sans preuve.
+3. `php artisan pratiko:import-challenges`, ou l'écran Défis, les importe en brouillon. Une fiche modifiée à la main dans le CMS n'est jamais écrasée.
+4. Tu joues l'aperçu, puis tu publies. Une techno que tu ne maîtrises pas est relue par quelqu'un qui la pratique.
+
+Le bouton « Signaler un problème » et le taux de réussite montrent les fiches à revoir.
+
+### Un seul compte, facultatif
+
+- **Un compte pour tout pratiko**, jamais un compte par outil.
+- **Tous les outils gratuits marchent sans compte.** La progression reste alors dans le navigateur.
+- **Avec un compte**, elle se retrouve sur tous les appareils. À l'inscription, ce qui est déjà fait est repris.
+- **Connexion par un lien reçu par e-mail**, sans mot de passe, valable 30 minutes et une seule fois.
+- **Créer un compte n'inscrit pas à la liste d'e-mails**, sauf case cochée.
+- **Le jeu propose de garder la progression après 5 défis**, pas avant.
+
+**Séparation avec le CMS :** les membres ne vont jamais dans `users`, car tout compte vérifié de cette table entre dans `/admin`. Ils ont leur table et leur connexion (`members`).
+
+Les pages publiques restent en cache et identiques pour tous ; les données du membre se chargent à part. Un nouvel outil réutilise la même sauvegarde (`resources/js/tools/partage/sauvegarde.ts`) : il dit seulement comment lire, fusionner et résumer ses données.
+
+**Données personnelles :** le membre télécharge ses données et supprime son compte lui-même. Une adresse jamais confirmée est effacée après 7 jours, un compte sans visite après 2 ans.
+
+### Mon espace et suggestions
+
+**Mon espace montre ce qui sert au membre, pas le catalogue :**
+
+1. reprendre où il en était ;
+2. les outils qu'il a déjà utilisés, sans rien à cocher ;
+3. une seule suggestion, qu'il peut masquer pour de bon ;
+4. un lien « Voir tous les outils ».
+
+Après la connexion, il revient dans l'outil où il était.
+
+**Les suggestions arrivent juste après un résultat**, jamais pendant l'utilisation. Elles marchent aussi sans compte.
+
+| Il vient de… | On lui propose… |
+| --- | --- |
+| Calculer son tarif de freelance | Faire un devis avec ce tarif |
+| Calculer son prix de vente | Vérifier sa marge après une remise |
+| Rater un défi sur les droits d'accès | L'article qui explique ce mécanisme |
+
+Ce sont des règles simples, choisies dans le CMS : pas d'IA, pas de profilage. On compte les clics, sans donnée personnelle, et une suggestion que personne ne suit est changée ou retirée.
 
 ## Publicité, cookies et RGPD
 
@@ -430,7 +522,7 @@ Chaque version démarre quand la précédente a montré un résultat mesuré, pa
 | V1 Lancement | Site en ligne, indexé, accepté par AdSense | Fin du planning V1 |
 | V1.x Rythme | 2 articles par semaine, un nouvel outil par mois | Mise en ligne V1 |
 | V2 Croissance | CMS plus complet, lettre d'e-mails, affiliation, pages domaine | 30 articles et 1 000 visites par mois |
-| V3 Formations et ventes | Formations, espace membre, premiers revenus hors publicité | 100 inscrits et une plateforme de paiement validée |
+| V3 Formations et ventes | Formations, achats dans Mon espace, premiers revenus hors publicité | 100 inscrits et une plateforme de paiement validée |
 | V4 Élargir | Nouveaux domaines ou version anglaise, autres auteurs, partenariats | Revenus stables sur 6 mois |
 
 **Ce que chaque module gagne à chaque version**
@@ -438,12 +530,12 @@ Chaque version démarre quand la précédente a montré un résultat mesuré, pa
 | Module | V1 | V2 | V3 | V4 |
 | --- | --- | --- | --- | --- |
 | Blog | Articles, tutoriels, catégories, auteur | Guides piliers, comparatifs, relecture, planification | Leçons liées aux articles | Plusieurs auteurs, autre langue |
-| Outils | Prix de vente et marge, tarif de freelance, escalier | Facture, devis, budget, images | Version avancée pour membres | Outils de nouveaux domaines |
-| Domaines | Argent et travail, Maison | Numérique, pages domaine | Formations dans les pages domaine | Nouveaux domaines |
+| Outils | Escalier, jeu de défis, prix de vente et marge, suggestions | Tarif de freelance, facture, devis, budget, images | Version avancée pour membres | Outils de nouveaux domaines |
+| Domaines | Argent et travail, Maison, Numérique (le jeu) | Numérique complet, pages domaine | Formations dans les pages domaine | Nouveaux domaines |
 | CMS | Contenus, médias, SEO, redirections | Historique, planification, statistiques, rôle rédacteur | Formations, ventes, rôle formateur | Gestion multi-langue |
 | E-mails | Inscription et double opt-in | Guide offert, lettre régulière | Séquences, segments | Lettres par domaine |
 | Monétisation | AdSense | Affiliation, produits PDF | Formations, abonnement | Sponsors |
-| Comptes | Administrateur | Rédacteurs | Membres inscrits | Équipe élargie |
+| Comptes | Administrateur ; compte membre unique, Mon espace | Rédacteurs | Achats et formations dans Mon espace | Équipe élargie |
 | Statistiques | Mesure sans cookie, compteur de calculs | Tableau de bord par contenu | Revenus par contenu | Comparaison par domaine |
 
 **Encaissement depuis Madagascar**
@@ -459,7 +551,8 @@ Chaque version démarre quand la précédente a montré un résultat mesuré, pa
 - [ ] Créer le dépôt GitHub pratiko, pour que le projet préparé y soit poussé.
 - [ ] Commander le VPS-1 OVHcloud en vérifiant la gamme et le prix annuel affichés.
 - [ ] Confirmer la version de PHP demandée par Laravel 13.
-- [ ] Choisir le service d’envoi d’e-mails pour la confirmation des inscriptions.
+- [ ] Choisir le service d’envoi d’e-mails pour la confirmation des inscriptions et les liens de connexion des membres.
+- [ ] Relire et publier les 40 défis dans le CMS, puis écrire un article par mécanisme.
 - [ ] Vérifier dans AdSense les modes de paiement proposés pour Madagascar (Western Union, virement).
 - [ ] Vérifier quelle plateforme de paiement accepte un vendeur à Madagascar, avant la V2.
 - [ ] Faire relire les repères de l'escalier (hauteurs, giron, échappée) par une source sérieuse du pays visé, et la citer sur la page.

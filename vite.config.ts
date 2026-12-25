@@ -21,6 +21,8 @@ export default defineConfig({
                           'resources/js/app.ts',
                           'resources/css/site.css',
                           'resources/js/tools/escalier/main.ts',
+                          'resources/js/tools/defis/main.ts',
+                          'resources/js/tools/partage/suggestion-page.ts',
                       ],
                       refresh: true,
                       fonts: [
